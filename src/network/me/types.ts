@@ -171,3 +171,67 @@ export interface GetUserTransactionsResponse {
   count: number;
   transactions: UserTransaction[];
 }
+
+export interface DepositWallet {
+  _id: string;
+  asset: "BTC" | "ETH" | "SOL" | "BNB" | "USDT";
+  network:
+    | "bitcoin"
+    | "ethereum"
+    | "solana"
+    | "bep20"
+    | "trc20"
+    | "erc20";
+  address: string;
+  label: string;
+}
+
+export interface GetDepositWalletsResponse {
+  success: boolean;
+  count: number;
+  wallets: DepositWallet[];
+}
+
+
+export type CryptoAsset = "BTC" | "ETH" | "SOL" | "BNB" | "USDT";
+
+export type DepositNetwork =
+  | "bitcoin"
+  | "ethereum"
+  | "solana"
+  | "bep20"
+  | "trc20"
+  | "erc20";
+
+export type DepositStatus = "pending" | "approved" | "rejected";
+
+// Data sent to the backend when submitting a deposit.
+export interface SubmitDepositPayload {
+  asset: CryptoAsset;
+  network: DepositNetwork;
+  amount: number;
+  txHash: string;
+  screenshot: File;
+}
+
+// Deposit returned by the backend after submission.
+export interface SubmittedDeposit {
+  depositId: string;
+  asset: CryptoAsset;
+  network: DepositNetwork;
+  walletAddress: string;
+  amount: number;
+  priceUSD: number;
+  amountUSD: number;
+  txHash: string;
+  screenshotUrl: string;
+  status: DepositStatus;
+  createdAt: string;
+}
+
+// API response after successfully submitting a deposit.
+export interface SubmitDepositResponse {
+  success: boolean;
+  message: string;
+  deposit: SubmittedDeposit;
+}

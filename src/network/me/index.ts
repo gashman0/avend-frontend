@@ -1,62 +1,56 @@
+
 import api from "../../api/axios";
 import routes from "../routes";
 
 export const me = async () => {
-    try{
-        const response = await api.get(routes.dashboard.me);
-
-        return response.data;
-    }catch (error){
-        throw error;
-    }
-}
+  const response = await api.get(routes.dashboard.me);
+  return response.data;
+};
 
 export const dashboard = async () => {
-    try{
-        const response = await api.get(routes.dashboard.dashboard);
-
-        return response.data;
-    }catch(error){
-        throw error;
-    }
-}
+  const response = await api.get(routes.dashboard.dashboard);
+  return response.data;
+};
 
 export const wallet = async () => {
-    try{
-        const response = await api.get(routes.dashboard.wallet);
-
-        return response.data;
-    }catch(error){
-        throw error;
-    }
-}
+  const response = await api.get(routes.dashboard.wallet);
+  return response.data;
+};
 
 export const investmentPlans = async () => {
-    try {
-        const response = await api.get(routes.dashboard.investmenstPlans);
-
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
-}
+  const response = await api.get(routes.dashboard.investmenstPlans);
+  return response.data;
+};
 
 export const userInvestments = async () => {
-    try {
-        const response = await api.get(routes.dashboard.userInvestments);
-
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
-}
+  const response = await api.get(routes.dashboard.userInvestments);
+  return response.data;
+};
 
 export const userTransactions = async () => {
-    try {
-        const response = await api.get(routes.dashboard.userTransactions);
+  const response = await api.get(routes.dashboard.userTransactions);
+  return response.data;
+};
 
-        return response.data;
-    } catch (error) {
-        throw error;
-    }
-}
+export const depositWallets = async () => {
+  const response = await api.get(routes.dashboard.depositWallets);
+  return response.data;
+};
+
+// Submit deposit confirmation
+export const submitDeposit = async (payload: import("./types").SubmitDepositPayload) => {
+  const formData = new FormData();
+
+  formData.append("asset", payload.asset);
+  formData.append("network", payload.network);
+  formData.append("amount", String(payload.amount));
+  formData.append("txHash", payload.txHash);
+  formData.append("screenshot", payload.screenshot);
+
+  const response = await api.post(
+    routes.dashboard.submitDeposit,
+    formData
+  );
+
+  return response.data;
+};

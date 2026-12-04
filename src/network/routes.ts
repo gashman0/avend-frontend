@@ -12,6 +12,9 @@ const routes = {
         investmenstPlans: '/investment-plans',
         userInvestments: '/investments',
         userTransactions: '/transactions',
+
+        depositWallets: '/deposit-wallets',
+        submitDeposit: '/deposit/confirm',
     }
 }
 
