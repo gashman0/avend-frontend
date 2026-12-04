@@ -7,6 +7,8 @@ const queryKeys = {
         getInvestmentPlans: ['investmentPlans', 'getInvestMentPlans'] as const,
         getUserInvestments: ['userInvestments', 'getUserInvestments'] as const,
         getUserTransactions: ['userTransactions', 'getUserTransactions'] as const,
+
+        getDepositWallets: ['depositWallets', 'getDepositWallets'] as const,
     },
 }
 
