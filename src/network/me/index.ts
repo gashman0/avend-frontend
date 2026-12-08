@@ -1,6 +1,7 @@
 
 import api from "../../api/axios";
 import routes from "../routes";
+import type{ CreateInvestmentPayload } from "./types";
 
 export const me = async () => {
   const response = await api.get(routes.dashboard.me);
@@ -50,6 +51,18 @@ export const submitDeposit = async (payload: import("./types").SubmitDepositPayl
   const response = await api.post(
     routes.dashboard.submitDeposit,
     formData
+  );
+
+  return response.data;
+};
+
+// Create investmen
+export const createInvestment = async (
+  payload: CreateInvestmentPayload
+) => {
+  const response = await api.post(
+    routes.dashboard.createInvestment,
+    payload
   );
 
   return response.data;

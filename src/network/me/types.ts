@@ -235,3 +235,29 @@ export interface SubmitDepositResponse {
   message: string;
   deposit: SubmittedDeposit;
 }
+
+export interface CreateInvestmentPayload {
+  planId: string;
+  amount: number;
+}
+
+export interface CreatedInvestment {
+  id: string;
+  investmentId: string;
+  plan: string;
+  amountUSD: number;
+  roiRate: number;
+  dailyRoi: number;
+  projectedRoi: number;
+  durationDays: number;
+  startDate: string;
+  maturityDate: string;
+  status: string;
+}
+
+export interface CreateInvestmentResponse {
+  success: boolean;
+  message: string;
+  investment: CreatedInvestment;
+  availableBalance: number;
+}

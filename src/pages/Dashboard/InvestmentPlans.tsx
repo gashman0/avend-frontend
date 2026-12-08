@@ -31,7 +31,7 @@ const InvestmentPlans = () => {
   const plans = data?.plans ?? [];
 
   const handleInvest = (planId: string) => {
-    navigate("/dashboard/investments", {
+    navigate("/dashboard/investments/details", {
       state: { selectedPlan: planId },
     });
   };
