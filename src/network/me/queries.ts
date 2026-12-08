@@ -10,6 +10,7 @@ import {
   userTransactions,
   depositWallets,
   submitDeposit,
+  createInvestment,
 } from ".";
 
 import queryKeys from "../query-keys";
@@ -24,6 +25,8 @@ import type {
   GetDepositWalletsResponse,
   SubmitDepositPayload,
   SubmitDepositResponse,
+  CreateInvestmentPayload,
+  CreateInvestmentResponse,
 } from "./types";
 
 export const useMe = () => {
@@ -111,6 +114,37 @@ export const useSubmitDeposit = () => {
 
       queryClient.invalidateQueries({
         queryKey: [queryKeys.users.getWallet],
+      });
+    },
+  });
+};
+
+// Create investment
+export const useCreateInvestment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    CreateInvestmentResponse,
+    Error,
+    CreateInvestmentPayload
+  >({
+    mutationFn: createInvestment,
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getUserInvestments],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getWallet],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getDashboard],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getUserTransactions],
       });
     },
   });
