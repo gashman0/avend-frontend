@@ -215,7 +215,7 @@ const Dashboard = () => {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/wallet"
+                to="/dashboard/wallet/deposit"
                 className="flex items-center justify-center gap-2 rounded-lg bg-[#E1161F] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#c9121b]"
               >
                 <Plus size={18} />
@@ -223,7 +223,7 @@ const Dashboard = () => {
               </Link>
 
               <Link
-                to="/plans"
+                to="/dashboard/plans"
                 className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
               >
                 <BriefcaseBusiness size={18} />
@@ -350,7 +350,7 @@ const Dashboard = () => {
           </div>
 
           <Link
-            to="/investments"
+            to="/dashboard/investments"
             className="flex shrink-0 items-center gap-1 text-sm text-[#E1161F] transition hover:text-white"
           >
             View all
@@ -369,7 +369,7 @@ const Dashboard = () => {
             </p>
 
             <Link
-              to="/plans"
+              to="/dashboard/plans"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#E1161F] px-5 py-3 text-sm font-medium text-white transition hover:bg-red-700"
             >
               Explore Investment Plans
@@ -514,7 +514,7 @@ const Dashboard = () => {
           </div>
 
           <Link
-            to="/transactions"
+            to="/dashboard/transactions"
             className="flex shrink-0 items-center gap-1 text-sm text-[#E1161F] transition hover:text-white"
           >
             View all

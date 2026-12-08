@@ -138,7 +138,7 @@ const DepositConfirmation = () => {
       const response = await submitDepositMutation.mutateAsync(payload);
 
       if (response.success) {
-        navigate("/dashboard/transactions", {
+        navigate("/dashboard", {
           replace: true,
           state: {
             depositSubmitted: true,
