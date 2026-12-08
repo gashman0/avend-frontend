@@ -1,6 +1,7 @@
 
 import React from 'react'
 import { useNavigate, Navigate } from 'react-router-dom'
+import { Loader2 } from 'lucide-react'
 import { useMe } from '../network/me/queries'
 
 import NavBar from '../components/sections/Navbar'
@@ -25,8 +26,9 @@ const Home = () => {
   // Wait until authentication has been checked.
   if (isPending) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#15181E] text-white">
-        Checking your session...
+      <div className="flex min-h-[100vh] items-center justify-center text-white/60 bg-[#15181E]">
+        <Loader2 size={60} className="animate-spin text-[#E1161F]" />
+        {/* <span className="ml-3 text-sm">Loading deposits...</span> */}
       </div>
     );
   }
