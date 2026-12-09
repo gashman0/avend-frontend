@@ -239,12 +239,16 @@ export interface SubmitDepositResponse {
 export interface CreateInvestmentPayload {
   planId: string;
   amount: number;
+  asset: "BTC" | "ETH" | "USDT" | "BNB" | "SOL";
 }
 
 export interface CreatedInvestment {
   id: string;
   investmentId: string;
   plan: string;
+  asset: string;
+  amount: number;
+  priceUSD: number;
   amountUSD: number;
   roiRate: number;
   dailyRoi: number;

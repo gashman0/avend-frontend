@@ -49,15 +49,19 @@ export const useDashboard = () => {
   });
 };
 
+
 export const useWallet = () => {
   return useQuery<GetWalletResponse>({
     queryKey: [queryKeys.users.getWallet],
     queryFn: wallet,
     retry: false,
-    staleTime: 1000 * 60 * 5,
-    refetchOnWindowFocus: false,
+    staleTime: 0,
+    refetchInterval: 5 * 60 * 1000,
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: true,
   });
 };
+
 
 export const useGetInvestmentPlans = () => {
   return useQuery<GetInvestmentPlansResponse>({

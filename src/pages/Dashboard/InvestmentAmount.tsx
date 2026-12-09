@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Wallet,
   TrendingUp,
-  Clock3,
   CircleAlert,
   CircleCheck,
   ShieldCheck,
@@ -17,12 +16,28 @@ import {
   useWallet,
 } from "../../network/me/queries";
 
+const SUPPORTED_ASSETS = [
+  { symbol: "BTC", name: "Bitcoin" },
+  { symbol: "ETH", name: "Ethereum" },
+  { symbol: "USDT", name: "Tether" },
+  { symbol: "BNB", name: "BNB" },
+  { symbol: "SOL", name: "Solana" },
+] as const;
+
+type Asset = (typeof SUPPORTED_ASSETS)[number]["symbol"];
+
 const formatCurrency = (amount: number) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
+  }).format(amount);
+
+const formatCrypto = (amount: number) =>
+  new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 12,
   }).format(amount);
 
 const InvestmentAmount = () => {
@@ -32,6 +47,7 @@ const InvestmentAmount = () => {
   const selectedPlanId = location.state?.selectedPlan;
 
   const [amount, setAmount] = useState("");
+  const [selectedAsset, setSelectedAsset] = useState<Asset | "">("");
 
   const {
     data: plansData,
@@ -51,8 +67,23 @@ const InvestmentAmount = () => {
     (item) => item._id === selectedPlanId
   );
 
-  const availableBalance =
-    walletData?.wallet?.totalBalanceUSD ?? 0;
+  const walletAssets = walletData?.wallet?.assets;
+
+  const selectedAssetData = selectedAsset
+    ? walletAssets?.[selectedAsset]
+    : undefined;
+
+  const selectedAssetBalance = Number(
+    selectedAssetData?.balance ?? 0
+  );
+
+  const selectedAssetPrice = Number(
+    selectedAssetData?.priceUSD ?? 0
+  );
+
+  const selectedAssetValue = Number(
+    selectedAssetData?.valueUSD ?? 0
+  );
 
   const investmentAmount = Number(amount);
 
@@ -61,6 +92,12 @@ const InvestmentAmount = () => {
     Number.isFinite(investmentAmount) &&
     investmentAmount > 0 &&
     Math.round(investmentAmount * 100) / 100 === investmentAmount;
+
+  // Estimate the crypto quantity required for the investment.
+  const estimatedCryptoAmount =
+    selectedAssetPrice > 0 && isValidNumber
+      ? investmentAmount / selectedAssetPrice
+      : 0;
 
   const dailyRoi = useMemo(() => {
     if (!plan || !isValidNumber) return 0;
@@ -77,13 +114,21 @@ const InvestmentAmount = () => {
   const totalReturn = investmentAmount + totalRoi;
 
   const validationMessage = useMemo(() => {
-    if (!amount.trim()) return "Enter an amount to continue.";
+    if (!selectedAsset) {
+      return "Please select a cryptocurrency for this investment.";
+    }
+
+    if (!amount.trim()) {
+      return "Enter an amount to continue.";
+    }
 
     if (!isValidNumber) {
       return "Enter a valid amount with no more than two decimal places.";
     }
 
-    if (!plan) return "Investment plan is unavailable.";
+    if (!plan) {
+      return "Investment plan is unavailable.";
+    }
 
     if (investmentAmount < plan.minInvestment) {
       return `Minimum investment for this plan is ${formatCurrency(
@@ -97,21 +142,46 @@ const InvestmentAmount = () => {
       )}.`;
     }
 
-    if (investmentAmount > availableBalance) {
-      return "Your available wallet balance is insufficient.";
+    if (
+      selectedAssetPrice <= 0 ||
+      !Number.isFinite(selectedAssetPrice)
+    ) {
+      return `Unable to retrieve the current ${selectedAsset} price.`;
+    }
+
+    if (
+      selectedAssetBalance <= 0 ||
+      selectedAssetValue <= 0
+    ) {
+      return `You don't have an available ${selectedAsset} balance.`;
+    }
+
+    if (investmentAmount > selectedAssetValue) {
+      return `Insufficient ${selectedAsset} balance. Your available value is ${formatCurrency(
+        selectedAssetValue
+      )}.`;
+    }
+
+    if (estimatedCryptoAmount > selectedAssetBalance) {
+      return `Insufficient ${selectedAsset} quantity for this investment.`;
     }
 
     return "";
   }, [
+    selectedAsset,
     amount,
     isValidNumber,
     plan,
     investmentAmount,
-    availableBalance,
+    selectedAssetPrice,
+    selectedAssetBalance,
+    selectedAssetValue,
+    estimatedCryptoAmount,
   ]);
 
   const canContinue =
     Boolean(plan) &&
+    Boolean(selectedAsset) &&
     !validationMessage &&
     !walletLoading &&
     !walletError;
@@ -121,19 +191,24 @@ const InvestmentAmount = () => {
   ) => {
     const value = event.target.value;
 
-    // Allow empty input and valid decimal numbers.
     if (/^\d*\.?\d{0,2}$/.test(value)) {
       setAmount(value);
     }
   };
 
+  const handleAssetChange = (asset: Asset) => {
+    setSelectedAsset(asset);
+    setAmount("");
+  };
+
   const handleContinue = () => {
-    if (!canContinue || !plan) return;
+    if (!canContinue || !plan || !selectedAsset) return;
 
     navigate("/dashboard/investments/review", {
       state: {
         selectedPlan: plan._id,
         amount: investmentAmount,
+        asset: selectedAsset,
       },
     });
   };
@@ -228,7 +303,6 @@ const InvestmentAmount = () => {
 
   return (
     <div className="space-y-8 text-white">
-
       {/* Header */}
       <div>
         <button
@@ -249,62 +323,168 @@ const InvestmentAmount = () => {
         </h2>
 
         <p className="mt-1 text-sm text-white/45">
-          Choose how much you would like to invest in your selected plan.
+          Select the cryptocurrency you want to invest with and enter your investment amount.
         </p>
       </div>
 
-      {/* Selected plan and wallet balance */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {/* Selected plan */}
+      <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
+        <p className="text-sm text-white/40">
+          Selected Investment Plan
+        </p>
 
-        <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
-          <p className="text-sm text-white/40">
-            Selected Investment Plan
-          </p>
+        <h3 className="mt-3 text-xl font-semibold">
+          {plan.name}
+        </h3>
 
-          <h3 className="mt-3 text-xl font-semibold">
-            {plan.name}
-          </h3>
+        <div className="mt-4 flex flex-wrap gap-4 text-sm">
+          <span className="text-white/50">
+            <span className="font-semibold text-emerald-400">
+              {plan.dailyRoi}%
+            </span>{" "}
+            Daily ROI
+          </span>
 
-          <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <span className="text-white/50">
-              <span className="font-semibold text-emerald-400">
-                {plan.dailyRoi}%
-              </span>{" "}
-              Daily ROI
-            </span>
-
-            <span className="text-white/50">
-              <span className="font-semibold text-white">
-                {plan.durationDays}
-              </span>{" "}
-              Days
-            </span>
-          </div>
+          <span className="text-white/50">
+            <span className="font-semibold text-white">
+              {plan.durationDays}
+            </span>{" "}
+            Days
+          </span>
         </div>
+      </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-white/40">
-              Available Wallet Balance
-            </p>
-
-            <Wallet size={19} className="text-white/40" />
-          </div>
-
-          <h3 className="mt-3 text-2xl font-semibold">
-            {formatCurrency(availableBalance)}
+      {/* Asset selection */}
+      <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-6 sm:p-8">
+        <div>
+          <h3 className="text-lg font-semibold">
+            Select Investment Asset
           </h3>
 
-          <p className="mt-2 text-xs text-white/40">
-            Your available balance for investment.
+          <p className="mt-1 text-sm text-white/40">
+            Choose which cryptocurrency wallet you want to use for this investment.
           </p>
         </div>
 
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {SUPPORTED_ASSETS.map((asset) => {
+            const assetData = walletAssets?.[asset.symbol];
+
+            const balance = Number(assetData?.balance ?? 0);
+            const price = Number(assetData?.priceUSD ?? 0);
+            const value = Number(assetData?.valueUSD ?? 0);
+
+            const isSelected = selectedAsset === asset.symbol;
+            const isAvailable = balance > 0 && value > 0 && price > 0;
+
+            return (
+              <button
+                key={asset.symbol}
+                type="button"
+                disabled={!isAvailable}
+                onClick={() => handleAssetChange(asset.symbol)}
+                className={`rounded-xl border p-4 text-left transition ${
+                  isSelected
+                    ? "border-[#E1161F] bg-[#E1161F]/10"
+                    : "border-white/10 bg-[#15181E] hover:border-white/25"
+                } disabled:cursor-not-allowed disabled:opacity-40`}
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold">
+                      {asset.symbol}
+                    </h4>
+
+                    <p className="mt-1 text-xs text-white/40">
+                      {asset.name}
+                    </p>
+                  </div>
+
+                  {isSelected ? (
+                    <CircleCheck
+                      size={20}
+                      className="text-[#E1161F]"
+                    />
+                  ) : (
+                    <div className="h-5 w-5 rounded-full border border-white/20" />
+                  )}
+                </div>
+
+                <div className="mt-5">
+                  <p className="text-xs text-white/40">
+                    Available quantity
+                  </p>
+
+                  <p className="mt-1 font-semibold">
+                    {formatCrypto(balance)} {asset.symbol}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span className="text-xs text-white/40">
+                    Wallet value
+                  </span>
+
+                  <span className="text-sm font-medium">
+                    {formatCurrency(value)}
+                  </span>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className="text-xs text-white/40">
+                    Market price
+                  </span>
+
+                  <span className="text-xs text-white/60">
+                    {formatCurrency(price)}
+                  </span>
+                </div>
+
+                {!isAvailable && (
+                  <p className="mt-3 text-xs text-amber-400">
+                    No available balance
+                  </p>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {!selectedAsset && (
+          <p className="mt-4 text-xs text-amber-400">
+            Please select an asset to continue.
+          </p>
+        )}
+
+        {selectedAsset && (
+          <div className="mt-5 rounded-lg border border-white/10 bg-[#15181E] p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs text-white/40">
+                  Selected asset
+                </p>
+
+                <p className="mt-1 font-semibold">
+                  {selectedAsset}
+                </p>
+              </div>
+
+              <div className="text-right">
+                <p className="text-xs text-white/40">
+                  Available wallet value
+                </p>
+
+                <p className="mt-1 font-semibold">
+                  {formatCurrency(selectedAssetValue)}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Amount input */}
       <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-6 sm:p-8">
-
         <div>
           <h3 className="text-lg font-semibold">
             How much would you like to invest?
@@ -316,7 +496,6 @@ const InvestmentAmount = () => {
         </div>
 
         <div className="mt-7">
-
           <label
             htmlFor="investmentAmount"
             className="mb-3 block text-sm font-medium text-white/65"
@@ -337,7 +516,8 @@ const InvestmentAmount = () => {
               placeholder="0.00"
               value={amount}
               onChange={handleAmountChange}
-              className="w-full bg-transparent px-3 py-4 text-2xl font-semibold text-white outline-none placeholder:text-white/20"
+              disabled={!selectedAsset}
+              className="w-full bg-transparent px-3 py-4 text-2xl font-semibold text-white outline-none placeholder:text-white/20 disabled:cursor-not-allowed"
             />
 
             <span className="text-sm font-medium text-white/35">
@@ -355,8 +535,33 @@ const InvestmentAmount = () => {
             </span>
           </div>
 
+          {/* Selected asset conversion */}
+          {selectedAsset && selectedAssetPrice > 0 && (
+            <div className="mt-4 rounded-lg border border-white/10 bg-[#15181E] p-4">
+              <div className="flex justify-between gap-3">
+                <span className="text-sm text-white/45">
+                  Current {selectedAsset} price
+                </span>
+
+                <span className="text-sm font-medium">
+                  {formatCurrency(selectedAssetPrice)}
+                </span>
+              </div>
+
+              <div className="mt-3 flex justify-between gap-3">
+                <span className="text-sm text-white/45">
+                  Estimated crypto quantity
+                </span>
+
+                <span className="text-sm font-semibold text-emerald-400">
+                  {formatCrypto(estimatedCryptoAmount)} {selectedAsset}
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Validation */}
-          {amount.trim() !== "" && validationMessage && (
+          {validationMessage && (
             <div className="mt-4 flex items-start gap-2 rounded-lg border border-red-500/15 bg-red-500/5 p-3 text-sm text-red-300">
               <CircleAlert size={17} className="mt-0.5 shrink-0" />
               <p>{validationMessage}</p>
@@ -369,7 +574,6 @@ const InvestmentAmount = () => {
               Your investment amount is valid.
             </div>
           )}
-
         </div>
 
         {/* Quick amount suggestions */}
@@ -380,17 +584,22 @@ const InvestmentAmount = () => {
 
           <div className="flex flex-wrap gap-2">
             {[0.25, 0.5, 0.75, 1].map((percentage) => {
-              const suggestedAmount = Math.round(
-                Math.min(plan.maxInvestment, availableBalance) *
-                  percentage *
-                  100
-              ) / 100;
+              const suggestedAmount =
+                Math.round(
+                  Math.min(
+                    plan.maxInvestment,
+                    selectedAssetValue
+                  ) *
+                    percentage *
+                    100
+                ) / 100;
 
               return (
                 <button
                   key={percentage}
                   type="button"
                   disabled={
+                    !selectedAsset ||
                     suggestedAmount < plan.minInvestment ||
                     suggestedAmount <= 0
                   }
@@ -405,12 +614,10 @@ const InvestmentAmount = () => {
             })}
           </div>
         </div>
-
       </div>
 
       {/* Live ROI calculation */}
       <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-6">
-
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
             <TrendingUp size={20} />
@@ -428,7 +635,6 @@ const InvestmentAmount = () => {
         </div>
 
         <div className="mt-6 space-y-5">
-
           <div className="flex justify-between gap-3">
             <span className="text-sm text-white/45">
               Investment Amount
@@ -488,9 +694,7 @@ const InvestmentAmount = () => {
               </span>
             </div>
           </div>
-
         </div>
-
       </div>
 
       {/* Investment note */}
@@ -511,6 +715,8 @@ const InvestmentAmount = () => {
               plan's daily rate and duration. Actual returns depend on
               the applicable investment terms and are not guaranteed.
               Your principal remains invested according to those terms.
+              The estimated cryptocurrency quantity may change with
+              market prices before your investment is confirmed.
             </p>
           </div>
         </div>
@@ -518,7 +724,6 @@ const InvestmentAmount = () => {
 
       {/* Actions */}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-
         <button
           type="button"
           onClick={() =>
@@ -540,9 +745,7 @@ const InvestmentAmount = () => {
           Review Investment
           <ArrowRight size={17} />
         </button>
-
       </div>
-
     </div>
   );
 };
