@@ -265,3 +265,60 @@ export interface CreateInvestmentResponse {
   investment: CreatedInvestment;
   availableBalance: number;
 }
+
+
+export interface ReferralUser {
+  id: string;
+  name: string;
+  username: string;
+  email: string;
+}
+
+export interface ReferralReward {
+  amount: number | null;
+  asset: "USDT";
+  amountUSD: number | null;
+}
+
+export interface ReferralHistoryItem {
+  id: string;
+  referredUser: ReferralUser | null;
+  referralCode: string;
+  status: "pending" | "rewarded";
+  reward: ReferralReward;
+  joinedAt: string;
+  rewardedAt: string | null;
+}
+
+export interface ReferralStatistics {
+  totalReferrals: number;
+  pendingReferrals: number;
+  successfulReferrals: number;
+  totalRewardsUSDT: number;
+  totalRewardsUSD: number;
+}
+
+export interface ReferralPagination {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+export interface ReferralDashboardResponse {
+  success: boolean;
+  message: string;
+
+  referral: {
+    code: string | null;
+    link: string | null;
+  };
+
+  statistics: ReferralStatistics;
+
+  history: ReferralHistoryItem[];
+
+  pagination: ReferralPagination;
+}

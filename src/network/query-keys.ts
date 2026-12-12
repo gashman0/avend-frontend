@@ -9,6 +9,7 @@ const queryKeys = {
         getUserTransactions: ['userTransactions', 'getUserTransactions'] as const,
 
         getDepositWallets: ['depositWallets', 'getDepositWallets'] as const,
+        getReferralDashboard: ['referraldashboard', 'getReferralDashboard'] as const,
     },
 }
 

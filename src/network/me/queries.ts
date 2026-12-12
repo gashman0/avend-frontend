@@ -11,6 +11,7 @@ import {
   depositWallets,
   submitDeposit,
   createInvestment,
+  referralDashboard,
 } from ".";
 
 import queryKeys from "../query-keys";
@@ -26,7 +27,8 @@ import type {
   SubmitDepositPayload,
   SubmitDepositResponse,
   CreateInvestmentPayload,
-  CreateInvestmentResponse,
+  CreateInvestmentResponse, 
+  ReferralDashboardResponse
 } from "./types";
 
 export const useMe = () => {
@@ -151,6 +153,23 @@ export const useCreateInvestment = () => {
         queryKey: [queryKeys.users.getUserTransactions],
       });
     },
+  });
+};
+
+export const useReferralDashboard = (
+  page = 1,
+  limit = 10
+) => {
+  return useQuery<ReferralDashboardResponse>({
+    queryKey: [
+      queryKeys.users.getReferralDashboard,
+      page,
+      limit,
+    ],
+    queryFn: () => referralDashboard(page, limit),
+    retry: false,
+    staleTime: 1000 * 60,
+    refetchOnWindowFocus: true,
   });
 };
 

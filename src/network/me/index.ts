@@ -67,3 +67,11 @@ export const createInvestment = async (
 
   return response.data;
 };
+
+export const referralDashboard = async (page = 1, limit = 10) => {
+  const response = await api.get(routes.dashboard.referrals, {
+    params: { page, limit },
+  });
+
+  return response.data;
+};

@@ -16,7 +16,8 @@ const routes = {
         depositWallets: '/deposit-wallets',
         submitDeposit: '/deposit/confirm',
 
-        createInvestment: '/investments/create'
+        createInvestment: '/investments/create',
+        referrals: '/referrals'
     }
 }
 
