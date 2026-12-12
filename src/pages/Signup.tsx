@@ -1,6 +1,6 @@
 
 import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -15,6 +15,7 @@ import {
   Check,
   X,
   Search,
+  Gift,
 } from "lucide-react";
 
 import {
@@ -43,6 +44,12 @@ const countries: Country[] = getCountries()
   .sort((a, b) => a.name.localeCompare(b.name));
 
 export default function Signup() {
+  const [searchParams] = useSearchParams();
+
+  const referralCodeFromUrl = searchParams
+    .get("ref")
+    ?.trim()
+    .toUpperCase() || "";
   const [formData, setFormData] = useState({
     name: "",
     country: "",
@@ -51,6 +58,7 @@ export default function Signup() {
     username: "",
     password: "",
     confirmPassword: "",
+    referralCode: referralCodeFromUrl,
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -167,6 +175,7 @@ export default function Signup() {
       email: formData.email.trim(),
       username: formData.username.trim(),
       password: formData.password,
+      referralCode: formData.referralCode.trim().toUpperCase() || undefined,
     };
 
     mutate(payload);
@@ -526,6 +535,35 @@ export default function Signup() {
                 />
               </div>
             </div>
+
+            {/* REFERRAL CODE */}
+
+<div>
+  <label
+    htmlFor="referralCode"
+    className="mb-2 block text-xs font-semibold text-[#15181e]"
+  >
+    Referral code <span className="font-normal text-gray-400">(Optional)</span>
+  </label>
+
+  <div className="flex h-12 items-center gap-3 rounded-xl border border-gray-200 px-4 transition focus-within:border-[#d91222] focus-within:ring-4 focus-within:ring-[#d91222]/5">
+    <Gift size={17} className="shrink-0 text-gray-400" />
+
+    <input
+      id="referralCode"
+      name="referralCode"
+      type="text"
+      placeholder="Enter referral code"
+      value={formData.referralCode}
+      onChange={handleChange}
+      className="h-full w-full bg-transparent text-sm uppercase text-[#15181e] outline-none placeholder:normal-case placeholder:text-gray-400"
+    />
+  </div>
+
+  <p className="mt-2 text-[10px] text-gray-400">
+    If someone referred you, enter their referral code here.
+  </p>
+</div>
 
             {/* PASSWORD */}
 

@@ -6,6 +6,7 @@ export interface signupPayload {
   password: string;
   country: string;
   phone: string;
+  referralCode?: string;
 }
 
 export interface loginPayload {
