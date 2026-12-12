@@ -168,8 +168,8 @@ export const useReferralDashboard = (
     ],
     queryFn: () => referralDashboard(page, limit),
     retry: false,
-    staleTime: 1000 * 60,
-    refetchOnWindowFocus: true,
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
   });
 };
 
