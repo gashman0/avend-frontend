@@ -158,25 +158,34 @@ const Wallet = () => {
             Combined USD value of your available crypto assets
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => navigate("/dashboard/wallet/deposit")}
-              className="flex items-center gap-2 rounded-lg bg-[#E1161F] px-5 py-2.5 text-sm font-medium transition hover:bg-[#c9131b]"
-            >
-              <ArrowDownToLine size={17} />
-              Deposit
-            </button>
+<div className="mt-7 flex flex-wrap gap-3">
+  <button
+    type="button"
+    onClick={() => navigate("/dashboard/wallet/deposit")}
+    className="flex items-center gap-2 rounded-lg bg-[#E1161F] px-5 py-2.5 text-sm font-medium transition hover:bg-[#c9131b]"
+  >
+    <ArrowDownToLine size={17} />
+    Deposit
+  </button>
 
-            <button
-              type="button"
-              onClick={() => navigate("/dashboard/transactions")}
-              className="flex items-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/5"
-            >
-              <ArrowUpFromLine size={17} />
-              View Transactions
-            </button>
-          </div>
+  <button
+    type="button"
+    onClick={() => navigate("/dashboard/wallet/withdraw")}
+    className="flex items-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/5"
+  >
+    <ArrowUpFromLine size={17} />
+    Withdraw
+  </button>
+
+  <button
+    type="button"
+    onClick={() => navigate("/dashboard/transactions")}
+    className="flex items-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/5"
+  >
+    <ArrowUpFromLine size={17} />
+    View Transactions
+  </button>
+</div>
         </div>
       </div>
 

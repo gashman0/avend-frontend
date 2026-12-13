@@ -17,7 +17,8 @@ const routes = {
         submitDeposit: '/deposit/confirm',
 
         createInvestment: '/investments/create',
-        referrals: '/referrals'
+        referrals: '/referrals',
+        withdrawals: '/withdrawals'
     }
 }
 

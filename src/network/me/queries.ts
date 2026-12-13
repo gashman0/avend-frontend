@@ -12,6 +12,7 @@ import {
   submitDeposit,
   createInvestment,
   referralDashboard,
+  submitWithdrawal,
 } from ".";
 
 import queryKeys from "../query-keys";
@@ -28,7 +29,9 @@ import type {
   SubmitDepositResponse,
   CreateInvestmentPayload,
   CreateInvestmentResponse, 
-  ReferralDashboardResponse
+  ReferralDashboardResponse,
+  SubmitWithdrawalPayload,
+  SubmitWithdrawalResponse,
 } from "./types";
 
 export const useMe = () => {
@@ -173,3 +176,28 @@ export const useReferralDashboard = (
   });
 };
 
+export const useSubmitWithdrawal = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    SubmitWithdrawalResponse,
+    Error,
+    SubmitWithdrawalPayload
+  >({
+    mutationFn: submitWithdrawal,
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getWallet],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getDashboard],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.users.getUserTransactions],
+      });
+    },
+  });
+};

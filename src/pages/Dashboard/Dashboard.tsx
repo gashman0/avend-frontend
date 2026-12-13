@@ -5,6 +5,7 @@ import {
   Clock,
   ArrowUpRight,
   ArrowDownLeft,
+  ArrowUpFromLine,
   Plus,
   ChevronRight,
   CalendarDays,
@@ -200,36 +201,30 @@ const Dashboard = () => {
       <section className="mb-8">
         {/* Total portfolio value */}
         <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-sm text-white/50">Total Portfolio Value</p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/dashboard/wallet/deposit"
+              className="flex items-center justify-center gap-2 rounded-lg bg-[#E1161F] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#c9121b]"
+            >
+              <Plus size={18} />
+              Deposit Funds
+            </Link>
 
-              <h3 className="mt-2 text-3xl font-semibold tracking-tight">
-                {formatCurrency(dashboard.totalPortfolioValue)}
-              </h3>
+            <Link
+              to="/dashboard/wallet/withdraw"
+              className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+            >
+              <ArrowUpFromLine size={18} />
+              Withdraw Funds
+            </Link>
 
-              <p className="mt-2 text-xs text-white/40">
-                Available balance + invested capital
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/dashboard/wallet/deposit"
-                className="flex items-center justify-center gap-2 rounded-lg bg-[#E1161F] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#c9121b]"
-              >
-                <Plus size={18} />
-                Deposit Funds
-              </Link>
-
-              <Link
-                to="/dashboard/plans"
-                className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
-              >
-                <BriefcaseBusiness size={18} />
-                Explore Plans
-              </Link>
-            </div>
+            <Link
+              to="/dashboard/plans"
+              className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+            >
+              <BriefcaseBusiness size={18} />
+              Explore Plans
+            </Link>
           </div>
         </div>
 
