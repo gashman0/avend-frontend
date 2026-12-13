@@ -322,3 +322,54 @@ export interface ReferralDashboardResponse {
 
   pagination: ReferralPagination;
 }
+
+export type WithdrawalNetwork =
+  | "bitcoin"
+  | "ethereum"
+  | "solana"
+  | "bep20"
+  | "trc20"
+  | "erc20";
+
+export type WithdrawalStatus =
+  | "pending"
+  | "processing"
+  | "completed"
+  | "rejected"
+  | "failed";
+
+export interface SubmitWithdrawalPayload {
+  asset: CryptoAsset;
+  network: WithdrawalNetwork;
+  amount: number;
+  destinationAddress: string;
+}
+
+export interface SubmittedWithdrawal {
+  withdrawalId: string;
+  asset: CryptoAsset;
+  network: WithdrawalNetwork;
+  destinationAddress: string;
+  amount: number;
+  feeAmount: number;
+  netAmount: number;
+  priceUSD: number;
+  amountUSD: number;
+  feeAmountUSD: number;
+  netAmountUSD: number;
+  status: WithdrawalStatus;
+  createdAt: string;
+}
+
+export interface SubmitWithdrawalResponse {
+  success: boolean;
+  message: string;
+  withdrawal: SubmittedWithdrawal;
+  wallet?: {
+    asset: CryptoAsset;
+    assetBalance: number;
+    assetValueUSD: number;
+    totalBalanceUSD: number;
+  };
+  fetchedAt?: string;
+}

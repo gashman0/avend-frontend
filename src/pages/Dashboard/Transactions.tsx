@@ -30,6 +30,7 @@ type TransactionType =
 type TransactionStatus =
   | "Completed"
   | "Pending"
+  | "Processing"
   | "Failed"
   | "Rejected";
 
@@ -65,6 +66,7 @@ const statusOptions = [
   "All Statuses",
   "Completed",
   "Pending",
+  "Processing",
   "Failed",
   "Rejected",
 ];
@@ -97,20 +99,29 @@ const formatDate = (date: string) => {
   });
 };
 
+
 const getTypeIcon = (type: TransactionType) => {
   switch (type) {
     case "Deposit":
       return <ArrowDownLeft size={17} />;
+
     case "Investment":
       return <TrendingUp size={17} />;
+
     case "ROI Credit":
       return <Wallet size={17} />;
+
     case "Principal Return":
       return <RefreshCw size={17} />;
+
     case "Withdrawal":
       return <ArrowUpRight size={17} />;
+
     case "Referral Reward":
       return <Gift size={17} />;
+
+    default:
+      return <Wallet size={17} />;
   }
 };
 
@@ -118,16 +129,24 @@ const getTypeColor = (type: TransactionType) => {
   switch (type) {
     case "Deposit":
       return "bg-emerald-500/10 text-emerald-400";
+
     case "Investment":
       return "bg-blue-500/10 text-blue-400";
+
     case "ROI Credit":
       return "bg-purple-500/10 text-purple-400";
+
     case "Principal Return":
       return "bg-cyan-500/10 text-cyan-400";
+
     case "Withdrawal":
       return "bg-orange-500/10 text-orange-400";
+
     case "Referral Reward":
       return "bg-pink-500/10 text-pink-400";
+
+    default:
+      return "bg-gray-500/10 text-gray-400";
   }
 };
 
@@ -135,12 +154,21 @@ const getStatusStyle = (status: TransactionStatus) => {
   switch (status) {
     case "Completed":
       return "bg-emerald-500/10 text-emerald-400";
+
     case "Pending":
       return "bg-yellow-500/10 text-yellow-400";
+
+    case "Processing":
+      return "bg-blue-500/10 text-blue-400";
+
     case "Failed":
       return "bg-red-500/10 text-red-400";
+
     case "Rejected":
       return "bg-orange-500/10 text-orange-400";
+
+    default:
+      return "bg-gray-500/10 text-gray-400";
   }
 };
 
@@ -148,13 +176,22 @@ const getStatusIcon = (status: TransactionStatus) => {
   switch (status) {
     case "Completed":
       return <CircleCheck size={13} />;
+
     case "Pending":
       return <Clock3 size={13} />;
+
+    case "Processing":
+      return <RefreshCw size={13} className="animate-spin" />;
+
     case "Failed":
     case "Rejected":
       return <CircleX size={13} />;
+
+    default:
+      return <Clock3 size={13} />;
   }
 };
+
 
 const Transactions = () => {
   const [search, setSearch] = useState("");

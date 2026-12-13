@@ -21,6 +21,7 @@ import Referrals from "./pages/Dashboard/Referrals";
 import Deposit from "./pages/Dashboard/Deposit";
 import DepositDetails from "./pages/Dashboard/DepositDetails";
 import DepositConfirmation from "./pages/Dashboard/DepositConfirmation";
+import Withdrawal from "./pages/Dashboard/Withdrawal";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -42,6 +43,8 @@ const router = createBrowserRouter(
         <Route path="/dashboard/investments" element={<Investments /> } />
         <Route path="/dashboard/transactions" element={<Transactions /> } />
         <Route path="/dashboard/referrals" element={<Referrals /> } />
+
+        <Route path="/dashboard/wallet/withdraw" element={<Withdrawal /> } />
       </Route>
     </>
   ),
