@@ -400,7 +400,7 @@ const Dashboard = () => {
                       </div>
 
                       <h4 className="text-base font-semibold">
-                        {investment.plan}
+                        {investment.plan?.name ?? "Investment Plan"}
                       </h4>
                     </div>
 
