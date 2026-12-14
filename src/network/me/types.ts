@@ -1,14 +1,22 @@
-export interface MeResponse{
-    name: string,
-    email: string,
-    phone: string,
-    username: string,
-    country: string,
+export interface MeResponse {
+  name: string;
+  email: string;
+  phone: string;
+  username: string;
+  country: string;
 }
 
 export interface DashboardInvestment {
   _id: string;
-  plan: string;
+  plan: {
+    _id: string;
+    name: string;
+    description?: string;
+    dailyRoi?: number;
+    durationDays?: number;
+    minInvestment?: number;
+    maxInvestment?: number;
+  };
   asset: string;
   amount: number;
   roiRate: number;
@@ -45,7 +53,6 @@ export interface DashboardSummaryResponse {
   createdAt: string;
   updatedAt: string;
 }
-
 
 export interface WalletAssetBalance {
   balance: number;
@@ -175,13 +182,7 @@ export interface GetUserTransactionsResponse {
 export interface DepositWallet {
   _id: string;
   asset: "BTC" | "ETH" | "SOL" | "BNB" | "USDT";
-  network:
-    | "bitcoin"
-    | "ethereum"
-    | "solana"
-    | "bep20"
-    | "trc20"
-    | "erc20";
+  network: "bitcoin" | "ethereum" | "solana" | "bep20" | "trc20" | "erc20";
   address: string;
   label: string;
 }
@@ -191,7 +192,6 @@ export interface GetDepositWalletsResponse {
   count: number;
   wallets: DepositWallet[];
 }
-
 
 export type CryptoAsset = "BTC" | "ETH" | "SOL" | "BNB" | "USDT";
 
@@ -265,7 +265,6 @@ export interface CreateInvestmentResponse {
   investment: CreatedInvestment;
   availableBalance: number;
 }
-
 
 export interface ReferralUser {
   id: string;
