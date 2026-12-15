@@ -1,6 +1,6 @@
 import api from "../../api/axios";
 import routes from "../routes";
-import type{ loginPayload, signupPayload } from "./types";
+import type{ loginPayload, signupPayload, ForgotPasswordPayload, ForgotPasswordResponse, ResetPasswordPayload, ResetPasswordResponse } from "./types";
 
 export const signup = async (payload: signupPayload) => {
     const response = await api.post(
@@ -25,3 +25,29 @@ export const logout = async () => {
 
     return reponse?.data;
 }
+
+// Request password reset email
+export const forgotPassword = async (
+  payload: ForgotPasswordPayload
+): Promise<ForgotPasswordResponse> => {
+  const response = await api.post(
+    routes.auth.forgotPassword,
+    payload
+  );
+
+  return response.data;
+};
+
+// Reset account password
+export const resetPassword = async (
+  payload: ResetPasswordPayload
+): Promise<ResetPasswordResponse> => {
+  const { token, ...data } = payload;
+
+  const response = await api.post(
+    routes.auth.resetPassword(token),
+    data
+  );
+
+  return response.data;
+};
