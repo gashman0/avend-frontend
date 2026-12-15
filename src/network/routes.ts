@@ -3,6 +3,8 @@ const routes = {
         signup: '/signup',
         login: '/login',
         logout: '/logout',
+        forgotPassword: '/forgot-password',
+        resetPassword: (token: string) => `/reset-password/${encodeURIComponent(token)}`,
     },
 
     dashboard: {

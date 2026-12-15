@@ -9,6 +9,8 @@ import LoggedInLayout from "./LoggedInLayout";
 import Home from "./pages/Home";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Wallet from "./pages/Dashboard/Wallet";
 import InvestmentPlans from "./pages/Dashboard/InvestmentPlans";
@@ -29,6 +31,8 @@ const router = createBrowserRouter(
       <Route path="/" index element={<Home />} errorElement={""}/>
       <Route path="/signup" element={<Signup />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password/:token" element={<ResetPassword />} />
 
       <Route element={<LoggedInLayout />} errorElement={""}>
         <Route path="/dashboard" element={<Dashboard />} />
