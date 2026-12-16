@@ -1,3 +1,4 @@
+
 import {
   Wallet,
   BriefcaseBusiness,
@@ -11,6 +12,8 @@ import {
   CalendarDays,
   CircleDollarSign,
   RefreshCw,
+  Coins,
+  Hourglass,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDashboard, useWallet } from "../../network/me/queries";
@@ -19,7 +22,15 @@ const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(amount ?? 0);
+};
+
+const formatCrypto = (amount: number, asset: string) => {
+  return `${Number(amount ?? 0).toLocaleString("en-US", {
+    maximumFractionDigits: 12,
+  })} ${asset}`;
 };
 
 const formatDate = (date: string) => {
@@ -32,46 +43,13 @@ const formatDate = (date: string) => {
   });
 };
 
-const getInvestmentProgress = (startDate: string, maturityDate: string) => {
-  const start = new Date(startDate).getTime();
-  const maturity = new Date(maturityDate).getTime();
-  const today = Date.now();
-
-  if (
-    !Number.isFinite(start) ||
-    !Number.isFinite(maturity) ||
-    maturity <= start
-  ) {
-    return {
-      elapsed: 0,
-      remaining: 0,
-      percentage: 0,
-    };
-  }
-
-  const totalDuration = Math.ceil((maturity - start) / (1000 * 60 * 60 * 24));
-
-  const elapsed = Math.max(
-    0,
-    Math.min(
-      totalDuration,
-      Math.floor((today - start) / (1000 * 60 * 60 * 24)),
-    ),
-  );
-
-  return {
-    elapsed,
-    remaining: Math.max(0, totalDuration - elapsed),
-    percentage: Math.round((elapsed / totalDuration) * 100),
-  };
-};
-
 const getTransactionTitle = (type: string) => {
   const titles: Record<string, string> = {
     deposit: "Deposit",
     withdrawal: "Withdrawal",
     investment: "Investment Allocation",
     roi: "ROI Credit",
+    principal_return: "Principal Return",
     referral_reward: "Referral Reward",
   };
 
@@ -79,7 +57,12 @@ const getTransactionTitle = (type: string) => {
 };
 
 const isPositiveTransaction = (type: string) => {
-  return ["deposit", "roi", "referral_reward"].includes(type?.toLowerCase());
+  return [
+    "deposit",
+    "roi",
+    "principal_return",
+    "referral_reward",
+  ].includes(type?.toLowerCase());
 };
 
 const getStatusStyle = (status: string) => {
@@ -90,6 +73,7 @@ const getStatusStyle = (status: string) => {
       return "bg-green-500/10 text-green-400";
 
     case "pending":
+    case "processing":
       return "bg-amber-500/10 text-amber-400";
 
     case "rejected":
@@ -119,7 +103,9 @@ const Dashboard = () => {
       <div className="flex min-h-[60vh] items-center justify-center text-white">
         <div className="flex flex-col items-center gap-3">
           <RefreshCw size={28} className="animate-spin text-[#E1161F]" />
-          <p className="text-sm text-white/50">Loading your dashboard...</p>
+          <p className="text-sm text-white/50">
+            Loading your dashboard...
+          </p>
         </div>
       </div>
     );
@@ -130,7 +116,9 @@ const Dashboard = () => {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4 text-white">
         <div className="max-w-md text-center">
-          <h2 className="text-xl font-semibold">Unable to load dashboard</h2>
+          <h2 className="text-xl font-semibold">
+            Unable to load dashboard
+          </h2>
 
           <p className="mt-2 text-sm text-white/50">
             Something went wrong while retrieving your account information.
@@ -143,7 +131,10 @@ const Dashboard = () => {
             disabled={isFetching}
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#E1161F] px-5 py-3 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50"
           >
-            <RefreshCw size={16} className={isFetching ? "animate-spin" : ""} />
+            <RefreshCw
+              size={16}
+              className={isFetching ? "animate-spin" : ""}
+            />
             Try again
           </button>
         </div>
@@ -183,7 +174,7 @@ const Dashboard = () => {
   const transactions = dashboard.recentTransactions ?? [];
 
   const pendingDeposits = (walletData?.recentDeposits ?? []).filter(
-    (deposit) => deposit.status?.toLowerCase() === "pending",
+    (deposit) => deposit.status?.toLowerCase() === "pending"
   );
 
   return (
@@ -199,7 +190,7 @@ const Dashboard = () => {
 
       {/* Account summary */}
       <section className="mb-8">
-        {/* Total portfolio value */}
+        {/* Quick actions */}
         <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
           <div className="flex flex-wrap gap-3">
             <Link
@@ -252,7 +243,9 @@ const Dashboard = () => {
                     : formatCurrency(item.amount)}
                 </h3>
 
-                <p className="mt-2 text-xs text-white/40">{item.description}</p>
+                <p className="mt-2 text-xs text-white/40">
+                  {item.description}
+                </p>
               </div>
             );
           })}
@@ -265,7 +258,9 @@ const Dashboard = () => {
           <div className="mb-5 flex items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-semibold">Pending Deposits</h3>
+                <h3 className="text-lg font-semibold">
+                  Pending Deposits
+                </h3>
 
                 <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-400">
                   {pendingDeposits.length}
@@ -278,7 +273,7 @@ const Dashboard = () => {
             </div>
 
             <Link
-              to="/transactions"
+              to="/dashboard/transactions"
               className="flex shrink-0 items-center gap-1 text-sm text-[#E1161F] transition hover:text-white"
             >
               View all
@@ -337,7 +332,9 @@ const Dashboard = () => {
       <section className="mb-8">
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-semibold">My Active Investments</h3>
+            <h3 className="text-lg font-semibold">
+              My Active Investments
+            </h3>
 
             <p className="mt-1 text-sm text-white/40">
               Track your investment progress and returns.
@@ -355,9 +352,14 @@ const Dashboard = () => {
 
         {investments.length === 0 ? (
           <div className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-12 text-center">
-            <BriefcaseBusiness size={30} className="mx-auto text-white/30" />
+            <BriefcaseBusiness
+              size={30}
+              className="mx-auto text-white/30"
+            />
 
-            <h4 className="mt-4 font-semibold">No active investments yet</h4>
+            <h4 className="mt-4 font-semibold">
+              No active investments yet
+            </h4>
 
             <p className="mt-2 text-sm text-white/40">
               Your active investments will appear here once you invest.
@@ -372,36 +374,45 @@ const Dashboard = () => {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {investments.map((investment) => {
-              const progress = getInvestmentProgress(
-                investment.startDate,
-                investment.maturityDate,
+              const progress = Math.min(
+                Math.max(investment.progress ?? 0, 0),
+                100
               );
 
               return (
-                <div
+                <Link
                   key={investment._id}
-                  className="rounded-xl border border-white/10 bg-white/[0.03] p-5"
+                  to={`/dashboard/investments/${encodeURIComponent(
+                    investment.investmentId
+                  )}`}
+                  className="group block rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#E1161F]/40 hover:bg-white/[0.045]"
                 >
                   {/* Investment heading */}
-                  <div className="mb-6 flex items-start justify-between gap-3">
-                    <div>
+                  <div className="mb-5 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
                       <div className="mb-2 flex flex-wrap items-center gap-2">
                         <span className="rounded-md bg-[#E1161F]/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#E1161F]">
                           {investment.asset}
                         </span>
 
                         <span
-                          className={`rounded-full px-2 py-1 text-[10px] font-medium capitalize ${getStatusStyle(investment.status)}`}
+                          className={`rounded-full px-2 py-1 text-[10px] font-medium capitalize ${getStatusStyle(
+                            investment.status
+                          )}`}
                         >
                           {investment.status}
                         </span>
                       </div>
 
-                      <h4 className="text-base font-semibold">
+                      <h4 className="text-base font-semibold transition group-hover:text-white">
                         {investment.plan?.name ?? "Investment Plan"}
                       </h4>
+
+                      <p className="mt-1 truncate text-xs text-white/35">
+                        {investment.investmentId}
+                      </p>
                     </div>
 
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E1161F]/10 text-[#E1161F]">
@@ -409,20 +420,33 @@ const Dashboard = () => {
                     </div>
                   </div>
 
+                  {/* Investment principal */}
+                  <div className="mb-5 rounded-lg border border-white/10 bg-white/[0.025] p-4">
+                    <p className="text-xs text-white/40">
+                      Invested Capital
+                    </p>
+
+                    <h3 className="mt-1 text-xl font-semibold">
+                      {formatCurrency(investment.amountUSD)}
+                    </h3>
+
+                    <div className="mt-2 flex items-center gap-2 text-xs text-white/45">
+                      <Coins size={14} />
+                      <span>
+                        {formatCrypto(
+                          investment.amount,
+                          investment.asset
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
                   {/* Investment figures */}
-                  <div className="mb-6 grid grid-cols-2 gap-y-5">
+                  <div className="mb-5 grid grid-cols-2 gap-5">
                     <div>
                       <p className="mb-1 text-xs text-white/40">
-                        Invested Capital
+                        Accumulated ROI
                       </p>
-
-                      <p className="text-base font-semibold">
-                        {formatCurrency(investment.amount)}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="mb-1 text-xs text-white/40">ROI Earned</p>
 
                       <p className="text-base font-semibold text-green-400">
                         {formatCurrency(investment.roiEarned)}
@@ -430,7 +454,19 @@ const Dashboard = () => {
                     </div>
 
                     <div>
-                      <p className="mb-1 text-xs text-white/40">ROI Rate</p>
+                      <p className="mb-1 text-xs text-white/40">
+                        Expected ROI
+                      </p>
+
+                      <p className="text-base font-semibold">
+                        {formatCurrency(investment.expectedROI)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="mb-1 text-xs text-white/40">
+                        Daily ROI Rate
+                      </p>
 
                       <p className="text-sm font-medium">
                         {investment.roiRate}%
@@ -439,11 +475,11 @@ const Dashboard = () => {
 
                     <div>
                       <p className="mb-1 text-xs text-white/40">
-                        Days Remaining
+                        Remaining Days
                       </p>
 
                       <p className="text-sm font-medium">
-                        {progress.remaining} days
+                        {investment.remainingDays} days
                       </p>
                     </div>
                   </div>
@@ -452,11 +488,11 @@ const Dashboard = () => {
                   <div className="mb-5">
                     <div className="mb-2 flex items-center justify-between">
                       <p className="text-xs text-white/50">
-                        Investment Progress
+                        ROI Accrual Progress
                       </p>
 
                       <p className="text-xs font-medium">
-                        {progress.percentage}%
+                        {progress.toFixed(1)}%
                       </p>
                     </div>
 
@@ -464,33 +500,35 @@ const Dashboard = () => {
                       <div
                         className="h-full rounded-full bg-[#E1161F] transition-all duration-500"
                         style={{
-                          width: `${progress.percentage}%`,
+                          width: `${progress}%`,
                         }}
                       />
                     </div>
 
                     <div className="mt-2 flex justify-between text-[11px] text-white/40">
-                      <span>{progress.elapsed} days elapsed</span>
-                      <span>{investment.durationDays} days total</span>
+                      <span>
+                        {investment.accruedDays} accrual days completed
+                      </span>
+
+                      <span>
+                        {investment.durationDays} days total
+                      </span>
                     </div>
                   </div>
 
-                  {/* Investment dates */}
+                  {/* Maturity and details */}
                   <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-2 text-xs text-white/50">
                       <CalendarDays size={15} />
                       Matures: {formatDate(investment.maturityDate)}
                     </div>
 
-                    <Link
-                      to="/investments"
-                      className="flex items-center gap-1 text-xs font-medium text-[#E1161F] transition hover:text-white"
-                    >
-                      View details
+                    <span className="flex items-center gap-1 text-xs font-medium text-[#E1161F] transition group-hover:text-white">
+                      View Details
                       <ArrowUpRight size={14} />
-                    </Link>
+                    </span>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -501,7 +539,9 @@ const Dashboard = () => {
       <section className="rounded-xl border border-white/10 bg-white/[0.03]">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 p-5">
           <div>
-            <h3 className="text-lg font-semibold">Recent Transactions</h3>
+            <h3 className="text-lg font-semibold">
+              Recent Transactions
+            </h3>
 
             <p className="mt-1 text-sm text-white/40">
               Your latest account activity.
@@ -521,7 +561,9 @@ const Dashboard = () => {
           <div className="px-5 py-12 text-center">
             <Clock size={28} className="mx-auto text-white/30" />
 
-            <h4 className="mt-4 font-semibold">No transactions yet</h4>
+            <h4 className="mt-4 font-semibold">
+              No transactions yet
+            </h4>
 
             <p className="mt-2 text-sm text-white/40">
               Your recent account activity will appear here.
@@ -531,7 +573,9 @@ const Dashboard = () => {
           <div className="divide-y divide-white/10">
             {transactions.map((transaction) => {
               const positive = isPositiveTransaction(transaction.type);
-              const TransactionIcon = positive ? ArrowDownLeft : ArrowUpRight;
+              const TransactionIcon = positive
+                ? ArrowDownLeft
+                : ArrowUpRight;
 
               return (
                 <div
@@ -572,7 +616,9 @@ const Dashboard = () => {
                     </p>
 
                     <span
-                      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-medium capitalize ${getStatusStyle(transaction.status)}`}
+                      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-medium capitalize ${getStatusStyle(
+                        transaction.status
+                      )}`}
                     >
                       {transaction.status}
                     </span>

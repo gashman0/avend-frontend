@@ -6,26 +6,42 @@ export interface MeResponse {
   country: string;
 }
 
+
 export interface DashboardInvestment {
   _id: string;
+  investmentId: string;
+
   plan: {
-    _id: string;
+    _id: string | null;
     name: string;
-    description?: string;
-    dailyRoi?: number;
-    durationDays?: number;
-    minInvestment?: number;
-    maxInvestment?: number;
   };
-  asset: string;
+
+  asset: CryptoAsset;
+
   amount: number;
+  amountUSD: number;
+  priceUSD: number;
+
   roiRate: number;
+  dailyRoi: number;
+  expectedROI: number;
   roiEarned: number;
+  roiPaid: number;
+  remainingROI: number;
+
   durationDays: number;
-  status: string;
+  accruedDays: number;
+  remainingDays: number;
+  progress: number;
+
   startDate: string;
   maturityDate: string;
+  lastAccrualDate?: string | null;
+
+  principalReturned: boolean;
+  status: "active" | "completed" | "cancelled";
 }
+
 
 export interface DashboardTransaction {
   _id: string;
@@ -37,6 +53,7 @@ export interface DashboardTransaction {
   createdAt: string;
 }
 
+
 export interface DashboardSummaryResponse {
   _id: string;
   user: string;
@@ -46,6 +63,10 @@ export interface DashboardSummaryResponse {
   totalInvested: number;
   roiEarned: number;
 
+  activeRoiAccrued: number;
+  activeExpectedROI: number;
+  remainingROI: number;
+
   activeInvestmentCount: number;
   activeInvestments: DashboardInvestment[];
   recentTransactions: DashboardTransaction[];
@@ -53,6 +74,7 @@ export interface DashboardSummaryResponse {
   createdAt: string;
   updatedAt: string;
 }
+
 
 export interface WalletAssetBalance {
   balance: number;
@@ -118,34 +140,50 @@ export interface UserInvestment {
   _id: string;
   id: string;
   plan: string;
-  asset: "BTC" | "ETH" | "USDT" | "BNB" | "SOL";
+
+  asset: CryptoAsset;
 
   // Investment amounts
   principal: number;
   amount: number;
+  priceUSD: number;
 
   // ROI details
-  roiEarned: number;
-  dailyRoi: number;
   roiRate: number;
+  dailyRoi: number;
+  expectedROI: number;
+  roiEarned: number;
+  remainingROI: number;
+  roiPaid: number;
+  roiPaidAmount: number;
 
   // Investment duration and progress
   duration: number;
+  accruedDays: number;
   elapsedDays: number;
   remainingDays: number;
+  progress: number;
 
   // Investment dates
   startDate: string;
   maturityDate: string;
+  lastAccrualDate: string | null;
+  completedAt: string | null;
 
-  // Investment status
+  // Settlement information
+  principalReturned: boolean;
+  settlementPriceUSD: number | null;
+
   status: "Active" | "Matured" | "Cancelled";
+  rawStatus: "active" | "completed" | "cancelled";
 }
 
 export interface UserInvestmentSummary {
   totalInvested: number;
   activePrincipal: number;
   totalRoiEarned: number;
+  totalRoiPaid: number;
+  activeRoiAccrued: number;
   activeInvestmentCount: number;
 }
 
@@ -153,6 +191,44 @@ export interface GetUserInvestmentsResponse {
   success: boolean;
   summary: UserInvestmentSummary;
   investments: UserInvestment[];
+}
+
+export interface GetUserInvestmentDetailsResponse {
+  success: boolean;
+  investment: UserInvestment;
+}
+
+export interface ROIHistoryRecord {
+  _id: string;
+  accrualDay: number;
+  amountUSD: number;
+  cumulativeROI: number;
+  periodStart: string;
+  periodEnd: string;
+  createdAt: string;
+}
+
+export interface ROIHistoryPagination {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+export interface GetUserInvestmentROIHistoryResponse {
+  success: boolean;
+
+  investment: {
+    investmentId: string;
+    roiEarned: number;
+    expectedROI: number;
+    accruedDays: number;
+  };
+
+  history: ROIHistoryRecord[];
+  pagination: ROIHistoryPagination;
 }
 
 export interface UserTransaction {
