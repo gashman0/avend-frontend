@@ -144,8 +144,8 @@ const linkClass =
 export default function Awards({
   title = "A Better Way to Approach Your Financial Future.",
   items = DEFAULT_ITEMS,
-  viewAwardsHref = "#about",
-  transferHref = "#how-it-works",
+  viewAwardsHref = "/about",
+  transferHref = "/how-it-works",
   className = "",
 }: AwardsProps) {
   return (

@@ -25,7 +25,7 @@ const defaultCards: RateCard[] = [
       "Review the available plans and their terms before getting started.",
     ],
     linkLabel: "Explore opportunities",
-    href: "/investment-plans",
+    href: "/#investment-plans",
   },
   {
     intro: "Portfolio management",
@@ -35,18 +35,18 @@ const defaultCards: RateCard[] = [
       "Access your dashboard to follow your account activity.",
     ],
     linkLabel: "View your portfolio",
-    href: "/dashboard",
+    href: "/portfolio",
   },
-  {
-    intro: "Digital assets",
-    rate: "",
-    description: [
-      "Explore supported digital asset options and available features.",
-      "Review applicable terms, fees, and risks before participating.",
-    ],
-    linkLabel: "Explore digital assets",
-    href: "/digital-assets",
-  },
+  // {
+  //   intro: "Digital assets",
+  //   rate: "",
+  //   description: [
+  //     "Explore supported digital asset options and available features.",
+  //     "Review applicable terms, fees, and risks before participating.",
+  //   ],
+  //   linkLabel: "Explore digital assets",
+  //   href: "/digital-assets",
+  // },
 ];
 
 const RateCards: React.FC<RateCardsProps> = ({

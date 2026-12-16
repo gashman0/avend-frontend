@@ -84,7 +84,7 @@ const AiIntegration: React.FC<AiIntegrationProps> = ({
               </button>
             ) : (
               <a
-                href="/register"
+                href="/signup"
                 className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#D91222] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#b80f1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Get Started
