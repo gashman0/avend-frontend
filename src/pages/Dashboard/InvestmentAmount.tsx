@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   useGetInvestmentPlans,
   useWallet,
@@ -41,13 +41,68 @@ const formatCrypto = (amount: number) =>
   }).format(amount);
 
 const InvestmentAmount = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+const navigate = useNavigate();
+const [searchParams] = useSearchParams();
 
-  const selectedPlanId = location.state?.selectedPlan;
+const selectedPlanId = searchParams.get("plan");
 
-  const [amount, setAmount] = useState("");
-  const [selectedAsset, setSelectedAsset] = useState<Asset | "">("");
+const [amount, setAmount] = useState(() => {
+  if (!selectedPlanId) return "";
+
+  try {
+    const savedDraft = sessionStorage.getItem("investmentDraft");
+
+    if (!savedDraft) return "";
+
+    const draft = JSON.parse(savedDraft);
+
+    return draft.planId === selectedPlanId
+      ? draft.amount ?? ""
+      : "";
+  } catch {
+    return "";
+  }
+});
+
+  const [selectedAsset, setSelectedAsset] = useState<Asset | "">(() => {
+    if (!selectedPlanId) return "";
+
+    try {
+      const savedDraft = sessionStorage.getItem("investmentDraft");
+
+      if (!savedDraft) return "";
+
+      const draft = JSON.parse(savedDraft);
+
+      const isSupportedAsset = SUPPORTED_ASSETS.some(
+        (item) => item.symbol === draft.asset
+      );
+
+      return draft.planId === selectedPlanId && isSupportedAsset
+        ? draft.asset
+        : "";
+    } catch {
+      return "";
+    }
+  });
+
+  useEffect(() => {
+    if (!selectedPlanId) return;
+
+    if (!amount && !selectedAsset) {
+      sessionStorage.removeItem("investmentDraft");
+      return;
+    }
+
+    sessionStorage.setItem(
+      "investmentDraft",
+      JSON.stringify({
+        planId: selectedPlanId,
+        amount,
+        asset: selectedAsset,
+      })
+    );
+  }, [selectedPlanId, amount, selectedAsset]);
 
   const {
     data: plansData,
@@ -204,13 +259,9 @@ const InvestmentAmount = () => {
   const handleContinue = () => {
     if (!canContinue || !plan || !selectedAsset) return;
 
-    navigate("/dashboard/investments/review", {
-      state: {
-        selectedPlan: plan._id,
-        amount: investmentAmount,
-        asset: selectedAsset,
-      },
-    });
+    navigate(
+      `/dashboard/investments/review?plan=${encodeURIComponent(plan._id)}`
+    );
   };
 
   if (!selectedPlanId) {
@@ -308,9 +359,9 @@ const InvestmentAmount = () => {
         <button
           type="button"
           onClick={() =>
-            navigate("/dashboard/investments/details", {
-              state: { selectedPlan: plan._id },
-            })
+            navigate(
+              `/dashboard/investments/details?plan=${encodeURIComponent(plan._id)}`
+            )
           }
           className="mb-5 flex items-center gap-2 text-sm text-white/45 transition hover:text-white"
         >
@@ -727,9 +778,9 @@ const InvestmentAmount = () => {
         <button
           type="button"
           onClick={() =>
-            navigate("/dashboard/investments/details", {
-              state: { selectedPlan: plan._id },
-            })
+            navigate(
+              `/dashboard/investments/details?plan=${encodeURIComponent(plan._id)}`
+            )
           }
           className="rounded-lg border border-white/10 px-6 py-3 text-sm font-semibold text-white/65 transition hover:bg-white/5 hover:text-white"
         >

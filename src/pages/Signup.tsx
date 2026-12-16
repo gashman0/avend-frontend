@@ -1,6 +1,6 @@
 
 import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -44,7 +44,10 @@ const countries: Country[] = getCountries()
   .sort((a, b) => a.name.localeCompare(b.name));
 
 export default function Signup() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+
+  const planId = searchParams.get("plan");
 
   const referralCodeFromUrl = searchParams
     .get("ref")
@@ -178,7 +181,15 @@ export default function Signup() {
       referralCode: formData.referralCode.trim().toUpperCase() || undefined,
     };
 
-    mutate(payload);
+    mutate(payload, {
+      onSuccess: () => {
+        const loginUrl = planId
+          ? `/login?plan=${encodeURIComponent(planId)}`
+          : "/login";
+
+        navigate(loginUrl);
+      },
+    });
   };
 
   const backendError =
@@ -752,7 +763,7 @@ export default function Signup() {
             Already have an account?
 
             <Link
-              to="/login"
+              to={planId ? `/login?plan=${encodeURIComponent(planId)}` : "/login"}
               className="ml-1 font-bold text-[#d91222] hover:underline"
             >
               Sign in

@@ -8,7 +8,7 @@ import {
   Layers,
   CircleAlert,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGetInvestmentPlans } from "../../network/me/queries";
 
 const formatCurrency = (amount: number) =>
@@ -31,9 +31,9 @@ const InvestmentPlans = () => {
   const plans = data?.plans ?? [];
 
   const handleInvest = (planId: string) => {
-    navigate("/dashboard/investments/details", {
-      state: { selectedPlan: planId },
-    });
+    navigate(
+      `/dashboard/investments/details?plan=${encodeURIComponent(planId)}`
+    );
   };
 
   return (

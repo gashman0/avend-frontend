@@ -103,7 +103,7 @@ const router = createBrowserRouter(
         <Route path="/dashboard/plans" element={<InvestmentPlans />} />
 
         <Route
-          path="/dashboard/investments/details"
+          path="/dashboard/plans/details"
           element={<InvestmentPlanDetails />}
         />
         <Route

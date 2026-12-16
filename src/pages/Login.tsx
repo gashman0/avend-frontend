@@ -1,6 +1,6 @@
 
 import { useState, type FormEvent, type ChangeEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -22,6 +22,10 @@ export default function Login() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState("");
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const planId = searchParams.get("plan");
 
   const {
     mutate,
@@ -58,10 +62,23 @@ export default function Login() {
       return;
     }
 
-    mutate({
-      identifier: formData.identifier.trim(),
-      password: formData.password,
-    });
+    mutate(
+      {
+        identifier: formData.identifier.trim(),
+        password: formData.password,
+      },
+      {
+        onSuccess: () => {
+          if (planId) {
+            navigate(
+              `/dashboard/plans/details?plan=${encodeURIComponent(planId)}`
+            );
+          } else {
+            navigate("/dashboard");
+          }
+        },
+      }
+    );
   };
 
   const backendError =
@@ -420,7 +437,7 @@ export default function Login() {
             Don't have an account?
 
             <Link
-              to="/signup"
+              to={planId ? `/signup?plan=${encodeURIComponent(planId)}` : "/signup"}
               className="ml-1 font-bold text-[#d91222] hover:underline"
             >
               Create an account
