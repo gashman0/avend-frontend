@@ -1,111 +1,200 @@
-export interface Testimonial {
-  quote: string;
-  source: string;
-  date?: string;
-}
+
+import React from "react";
 
 export interface AiIntegrationProps {
   eyebrow?: string;
   title?: string;
   description?: string;
-  linkLabel?: string;
-  linkHref?: string;
-  testimonial?: Testimonial;
+  imageSrc?: string;
+  imageAlt?: string;
+  tools?: string[];
   className?: string;
+  onGetStarted?: () => void;
 }
 
-function SparklesIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 28 28" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-      <path d="M11 4.500c.700 4.600 2.900 6.800 7.500 7.500-4.600.700-6.800 2.900-7.500 7.500-.700-4.600-2.900-6.800-7.500-7.500C8.100 11.300 10.300 9.100 11 4.500Z" />
-      <path d="M21 15c.400 2.700 1.700 4 4.400 4.400-2.700.400-4 1.700-4.400 4.400-.400-2.700-1.700-4-4.400-4.400 2.700-.400 4-1.700 4.400-4.400Z" />
-    </svg>
-  );
-}
+const defaultTools = [
+  "ChatGPT",
+  "Claude",
+  "Grok",
+  "Perplexity",
+];
 
-function QuoteMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 32" aria-hidden="true" className={className} fill="currentColor">
-      <path d="M0 18.500C0 9.500 4.600 3 13.200 0l1.800 3.300C10.500 5.300 8.400 8.200 8.200 12.200c.900-.4 1.800-.6 2.900-.6 3.400 0 6.200 2.500 6.200 6.400 0 4-3.100 7.700-7.300 7.700C4.100 25.700 0 23.200 0 18.500Zm22.700 0C22.700 9.500 27.300 3 35.900 0l1.800 3.300c-4.500 2-6.600 4.900-6.800 8.900.900-.4 1.800-.6 2.900-.6 3.400 0 6.200 2.500 6.200 6.400 0 4-3.100 7.700-7.300 7.700-5.700 0-9.800-2.500-9.800-7.200Z" />
-    </svg>
-  );
-}
-
-function ArrowRight() {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m4.25 2 4 4-4 4" />
-    </svg>
-  );
-}
-
-export default function AiIntegration({
-  eyebrow = "Integrated",
-  title = "AI Assists. You Decide.",
-  description = "Connect AI platforms that support Model Context Protocol (MCP), including ChatGPT, Claude, Grok, and Perplexity directly to your IBKR account to analyze portfolios, research opportunities, and generate trade instructions.",
-  linkLabel = "Learn About AI Integration",
-  linkHref = "#",
-  testimonial = {
-    quote:
-      "In all, IBKR tops our list of brokerages: it is the highest-rated broker at BrokerChooser.",
-    source: "BrokerChooser",
-    date: "April 7, 2026",
-  },
+const AiIntegration: React.FC<AiIntegrationProps> = ({
+  eyebrow = "Smarter Research",
+  title = "Bring AI Into Your Research Workflow.",
+  description = "Artificial intelligence tools can help you explore financial topics, understand market information, and organise your research. Use them alongside your own judgement when evaluating investment opportunities.",
+  imageSrc,
+  imageAlt = "AvendCrest investment dashboard",
+  tools = defaultTools,
   className = "",
-}: AiIntegrationProps) {
+  onGetStarted,
+}) => {
   return (
     <section
-      aria-labelledby="ai-heading"
-      className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
+      className={`relative overflow-hidden bg-[#0f1115] px-5 py-20 sm:px-8 lg:px-12 lg:py-28 ${className}`}
     >
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col items-center px-5 pb-12 pt-10 text-center sm:px-8 sm:pb-16 sm:pt-12 lg:pb-20">
-        <p className="flex items-center gap-2 text-sm font-semibold">
-          <SparklesIcon className="h-6 w-6 text-[#3b82f6]" />
-          {eyebrow}
-        </p>
+      {/* Background effects */}
+      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#3B82F6]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#D91222]/10 blur-[140px]" />
 
-        <h2
-          id="ai-heading"
-          className="mt-8 text-balance text-[30px] font-semibold leading-tight tracking-tight sm:mt-10 sm:text-4xl lg:text-[40px]"
-        >
-          {title}
-        </h2>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        {/* Text content */}
+        <div>
+          <span className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+            <span className="h-px w-7 bg-[#D91222]" />
+            {eyebrow}
+          </span>
 
-        <p className="mt-4 max-w-[780px] text-pretty text-[15px] leading-7 sm:text-base lg:text-[17px] lg:leading-[1.65]">
-          {description}
-        </p>
+          <h2 className="max-w-xl text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {title}
+          </h2>
 
-        <a
-          href={linkHref}
-          className="group mt-5 inline-flex items-center gap-2 rounded text-xs font-semibold text-white transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          {linkLabel}
-          <ArrowRight />
-        </a>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-[#ADAEB0] sm:text-base">
+            {description}
+          </p>
 
-        {/* Testimonial */}
-        <figure className="mt-16 w-full bg-gradient-to-b from-[#1c2635] to-[#191f2a] px-6 py-10 sm:mt-24 sm:px-12 sm:py-14 lg:mt-32">
-          <QuoteMark className="mx-auto h-7 w-9 text-white/90 sm:h-8 sm:w-10" />
+          {/* AI tools */}
+          <div className="mt-9">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#777d87]">
+              AI tools for independent research
+            </p>
 
-          <blockquote className="mx-auto mt-6 max-w-[720px] text-balance text-lg font-light italic leading-snug sm:text-xl lg:text-[22px]">
-            “{testimonial.quote}”
-          </blockquote>
+            <div className="flex flex-wrap gap-3">
+              {tools.map((tool, index) => (
+                <span
+                  key={`${tool}-${index}`}
+                  className="inline-flex items-center rounded-lg border border-white/10 bg-[#191f2a] px-4 py-2.5 text-sm font-medium text-white/90 transition-colors hover:border-white/20 hover:bg-[#202938]"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
 
-          <figcaption className="mt-5 text-xs font-medium sm:text-[13px]">
-            – {testimonial.source}
-            {testimonial.date && <> | {testimonial.date}</>}
-          </figcaption>
-        </figure>
+          {/* CTA */}
+          <div className="mt-10">
+            {onGetStarted ? (
+              <button
+                type="button"
+                onClick={onGetStarted}
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#D91222] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#b80f1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Get Started
+                <span className="text-lg">→</span>
+              </button>
+            ) : (
+              <a
+                href="/register"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#D91222] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#b80f1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Get Started
+                <span className="text-lg">→</span>
+              </a>
+            )}
+          </div>
+
+          <p className="mt-5 max-w-lg text-xs leading-6 text-[#777d87]">
+            AI-generated information may be inaccurate or incomplete.
+            Always verify information independently. AI tools do not
+            replace professional financial advice or your own investment
+            decisions.
+          </p>
+        </div>
+
+        {/* Visual panel */}
+        <div className="relative">
+          <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#3B82F6]/10 via-transparent to-[#D91222]/10 blur-2xl" />
+
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#1c2635] to-[#11151c] p-5 shadow-2xl shadow-black/40 sm:p-8">
+            <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  Research workspace
+                </p>
+                <p className="mt-1 text-xs text-[#777d87]">
+                  Explore. Understand. Evaluate.
+                </p>
+              </div>
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#3B82F6]/10">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5 text-[#3B82F6]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </div>
+            </div>
+
+            {imageSrc ? (
+              <img
+                src={imageSrc}
+                alt={imageAlt}
+                loading="lazy"
+                className="mb-8 block max-h-[360px] w-full rounded-xl border border-white/10 object-cover object-top"
+              />
+            ) : (
+              <div className="mb-8 rounded-xl border border-white/[0.08] bg-[#0f1115]/70 p-5 sm:p-6">
+                <div className="mb-5 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#D91222]" />
+                  <span className="text-xs font-medium text-[#ADAEB0]">
+                    Research workflow
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="max-w-[85%] rounded-xl rounded-tl-none border border-white/10 bg-[#1c2635] p-4">
+                    <p className="text-xs leading-6 text-white/80 sm:text-sm">
+                      What factors should I research before evaluating an
+                      investment opportunity?
+                    </p>
+                  </div>
+
+                  <div className="ml-auto max-w-[90%] rounded-xl rounded-tr-none border border-[#3B82F6]/20 bg-[#172338] p-4">
+                    <p className="text-xs leading-6 text-[#c4d5f5] sm:text-sm">
+                      Consider the business model, financial position,
+                      risks, fees, market conditions, and the terms of
+                      the investment.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D91222]" />
+                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#777d87]">
+                      Illustrative example
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+                <p className="text-xs text-[#777d87]">Research</p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  Explore information
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+                <p className="text-xs text-[#777d87]">Evaluation</p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  Review the risks
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default AiIntegration;

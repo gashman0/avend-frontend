@@ -1,83 +1,132 @@
-import type { ReactNode } from "react";
+
+import React from "react";
 
 export interface LegalNoticeProps {
-  /** Replace the default paragraphs entirely. Each entry renders as one paragraph. */
-  paragraphs?: ReactNode[];
+  companyName?: string;
+  copyrightYear?: number;
   className?: string;
 }
 
-function A({ href = "#", children }: { href?: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      className="underline underline-offset-2 transition-colors hover:text-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-    >
-      {children}
-    </a>
-  );
-}
-
-const SM = () => <sup className="align-super text-[0.7em] leading-none">SM</sup>;
-const Reg = () => <sup className="align-super text-[0.7em] leading-none">®</sup>;
-
-const DEFAULT_PARAGRAPHS: ReactNode[] = [
-  <>
-    Interactive Brokers
-    <Reg />, IB
-    <SM />, InteractiveBrokers.com
-    <Reg />, Interactive Analytics
-    <Reg />, IB Options Analytics
-    <SM />, IB SmartRouting
-    <SM />, BestX
-    <SM />, PortfolioAnalyst
-    <Reg />, IB Trader Workstation
-    <SM /> and One World, One Account
-    <SM /> are service marks and/or trademarks of Interactive Brokers LLC. Supporting
-    documentation for any claims and statistical information will be provided upon request. Any
-    trading symbols displayed are for illustrative purposes only and are not intended to portray
-    recommendations.
-  </>,
-  <>
-    The risk of loss in online trading of stocks, options, futures, currencies, foreign equities,
-    and fixed income can be substantial.
-  </>,
-  <>
-    Options involve risk and are not suitable for all investors. For more information read the{" "}
-    <A>Characteristics and Risks of Standardized Options</A>, also known as the options disclosure
-    document (ODD). Alternatively, please contact <A>IB Customer Service</A> to receive a copy of
-    the ODD. Before trading, clients must read the relevant risk disclosure statements on our{" "}
-    <A>Warnings and Disclosures page</A>. Trading on margin is only for experienced investors with
-    high risk tolerance. You may lose more than your initial investment. For additional information
-    about rates on margin loans, please see <A>Margin Loan Rates</A>. Security futures involve a
-    high degree of risk and are not suitable for all investors. The amount you may lose may be
-    greater than your initial investment. Before trading security futures, read the{" "}
-    <A>Security Futures Risk Disclosure Statement</A>. Structured products and fixed income
-    products such as bonds are complex products that are riskier and not suitable for all
-    investors. Before trading, please read the <A>Risk Warning and Disclosure Statement</A>.
-  </>,
-  <>
-    For information on the IBKR ATS and IBKR Eos ATS, please <A>visit the SEC site</A>.
-  </>,
-  <>40 countries include both countries and territories.</>,
-  <>IBKR charges no custody fees. Custody fees may be charged by third parties.</>,
-];
-
-export default function LegalNotice({
-  paragraphs = DEFAULT_PARAGRAPHS,
+const LegalNotice: React.FC<LegalNoticeProps> = ({
+  companyName = "AvendCrest",
+  copyrightYear = new Date().getFullYear(),
   className = "",
-}: LegalNoticeProps) {
+}) => {
   return (
     <section
-      aria-label="Legal notices"
-      className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
+      className={`w-full border-t border-white/10 bg-[#0f1115] px-5 py-10 sm:px-8 lg:px-12 ${className}`}
     >
-      <div className="mx-auto w-full max-w-[1700px] px-5 py-8 sm:px-8 sm:py-10 lg:px-[77px]">
-        <div className="space-y-3.5 text-[11px] leading-[1.7] sm:text-xs sm:leading-5">
-          {paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+              Legal information
+            </p>
+
+            <h2 className="mt-3 text-xl font-semibold text-white sm:text-2xl">
+              Important notice
+            </h2>
+
+            <p className="mt-3 max-w-sm text-sm leading-6 text-[#ADAEB0]">
+              Please review the information below before using the
+              {` ${companyName} `}platform and its services.
+            </p>
+          </div>
+
+          <div className="space-y-6 text-sm leading-7 text-[#ADAEB0]">
+            <div>
+              <h3 className="mb-2 font-semibold text-white">
+                General information
+              </h3>
+              <p>
+                Information presented on this website is provided for general
+                informational purposes. It should not be interpreted as
+                personalized financial, investment, tax, or legal advice.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold text-white">
+                Investment risk
+              </h3>
+              <p>
+                All investments involve risk, and the value of investments
+                may rise or fall. You may receive less than the amount you
+                invest, and past performance does not guarantee future
+                results. Consider your financial circumstances and risk
+                tolerance before making investment decisions.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold text-white">
+                No guarantee of returns
+              </h3>
+              <p>
+                Any information about potential returns, projections, or
+                investment opportunities is not a promise or guarantee of
+                future performance. Actual results may differ from estimates
+                or expectations.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold text-white">
+                Third-party information and services
+              </h3>
+              <p>
+                This website may reference third-party websites, products, or
+                services. Such references are provided for convenience and
+                do not necessarily represent an endorsement. Third-party
+                services are subject to their own terms and privacy policies.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold text-white">
+                Service terms
+              </h3>
+              <p>
+                Access to and use of the platform are subject to the applicable
+                terms, policies, eligibility requirements, and product-specific
+                conditions. Please review the relevant documents before using
+                any service.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-[#777b83]">
+            © {copyrightYear} {companyName}. All rights reserved.
+          </p>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#ADAEB0]">
+            <a
+              href="/terms"
+              className="transition-colors hover:text-white"
+            >
+              Terms of Service
+            </a>
+
+            <a
+              href="/privacy"
+              className="transition-colors hover:text-white"
+            >
+              Privacy Policy
+            </a>
+
+            <a
+              href="/risk-disclosure"
+              className="transition-colors hover:text-white"
+            >
+              Risk Disclosure
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default LegalNotice;

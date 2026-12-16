@@ -1,15 +1,8 @@
+
 export interface HeroProps {
   onGetStarted?: () => void;
   disclosureHref?: string;
   className?: string;
-}
-
-function Sup({ children }: { children: string }) {
-  return (
-    <sup className="ml-[1px] mr-1 align-super text-[0.55em] font-normal leading-none">
-      {children}
-    </sup>
-  );
 }
 
 export default function Hero({
@@ -20,42 +13,90 @@ export default function Hero({
   return (
     <section
       aria-labelledby="hero-heading"
-      className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
+      className={`relative w-full overflow-hidden bg-[#15181e] font-sans text-white antialiased ${className}`}
     >
-      <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center px-5 pb-14 pt-10 text-center sm:px-8 sm:pb-16 sm:pt-12 lg:pb-20">
+      {/* Background decoration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      >
+        <div className="absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#263b5b]/20 blur-[120px]" />
+
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0f1115]/60 to-transparent" />
+
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      </div>
+
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col items-center px-5 pb-12 pt-16 text-center sm:px-8 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-24">
+
+        {/* Eyebrow */}
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
+          <span className="h-2 w-2 rounded-full bg-[#D91222]" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-xs">
+            Welcome to AvendCrest
+          </span>
+        </div>
+
+        {/* Main heading */}
         <h1
           id="hero-heading"
-          className="text-balance text-[34px] font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[56px]"
+          className="max-w-[1000px] text-balance text-[36px] font-semibold leading-[1.12] tracking-[-1.5px] sm:text-5xl sm:tracking-[-2px] lg:text-[68px] lg:leading-[1.08]"
         >
-          Lower Costs. Better Returns.
+          Invest Smarter.
+          <br className="hidden sm:block" />{" "}
+          <span className="text-white">
+            Build Your Financial
+          </span>{" "}
+          <span className="text-[#D91222]">
+            Future.
+          </span>
         </h1>
 
-        <p className="mt-6 max-w-[860px] text-balance text-base leading-[1.9] text-white sm:mt-8 sm:text-lg lg:text-[22px] lg:leading-[1.8]">
-          Earn <strong className="font-semibold">up to USD 3.38%</strong>
-          <Sup>1</Sup>
-          on uninvested cash,{" "}
-          <strong className="font-semibold">pay up to 54% less</strong>
-          <Sup>2</Sup>
-          on margin, and trade with{" "}
-          <strong className="font-semibold">commissions starting at $0</strong>
-          <Sup>3</Sup>
-          across <strong className="font-semibold">175+ markets worldwide</strong>.
+        {/* Supporting text */}
+        <p className="mt-7 max-w-[760px] text-balance text-[15px] leading-[1.8] text-white/65 sm:mt-8 sm:text-lg sm:leading-[1.85] lg:text-[20px]">
+          Discover investment opportunities and take a more informed approach
+          to managing your financial journey with AvendCrest.
         </p>
 
-        <button
-          type="button"
-          onClick={onGetStarted}
-          className="mt-8 inline-flex h-11 w-full max-w-[320px] items-center justify-center bg-[#d91222] px-6 text-sm text-[#1a0507] transition-colors hover:bg-[#ef1a2c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:w-[180px]"
-        >
-          Get Started
-        </button>
+        {/* CTA */}
+        <div className="mt-9 flex w-full flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row">
+          <button
+            type="button"
+            onClick={onGetStarted}
+            className="inline-flex h-12 w-full max-w-[280px] items-center justify-center gap-3 bg-[#D91222] px-8 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#EF1A2C] hover:shadow-[0_8px_30px_rgba(217,18,34,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
+          >
+            Get Started
 
+            <svg
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" />
+            </svg>
+          </button>
+
+          <a
+            href="#investment-plans"
+            className="inline-flex h-12 w-full max-w-[280px] items-center justify-center border border-white/20 px-8 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5 sm:w-auto"
+          >
+            Explore Investments
+          </a>
+        </div>
+
+        {/* Disclosure */}
         <a
           href={disclosureHref}
-          className="mt-10 text-xs font-medium text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-12"
+          className="mt-9 text-xs text-white/45 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white/80 sm:mt-11"
         >
-          Lower Cost Disclosure
+          Important Information & Disclosures
         </a>
+
       </div>
     </section>
   );

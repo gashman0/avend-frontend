@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 /* -------------------------------------------------------------------------- */
-/* Types & data                                                               */
+/* Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
 export interface NavChild {
@@ -24,62 +24,47 @@ export interface NavBarProps {
   className?: string;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Navigation data                                                            */
+/* -------------------------------------------------------------------------- */
+
 const DEFAULT_ITEMS: NavItem[] = [
   {
-    label: "Why IBKR",
+    label: "Why AvendCrest",
     children: [
-      { label: "Overview", href: "#" },
-      { label: "Our Edge", href: "#" },
+      { label: "Overview", href: "#overview" },
+      { label: "Our Advantage", href: "#advantages" },
+      { label: "Security", href: "#security" },
+    ],
+  },
+  {
+    label: "Invest",
+    children: [
+      { label: "Investment Plans", href: "#investment-plans" },
+      { label: "How It Works", href: "#how-it-works" },
+      { label: "Markets", href: "#markets" },
     ],
   },
   {
     label: "Products",
     children: [
-      { label: "Stocks", href: "#" },
-      { label: "Options", href: "#" },
-      { label: "Futures", href: "#" },
+      { label: "Investment Opportunities", href: "#products" },
+      { label: "Portfolio Management", href: "#portfolio" },
     ],
   },
   {
-    label: "Platforms",
+    label: "Resources",
     children: [
-      { label: "Trader Workstation", href: "#" },
-      { label: "Mobile", href: "#" },
-    ],
-  },
-  {
-    label: "Accounts",
-    children: [
-      { label: "Individual", href: "#" },
-      { label: "Advisors", href: "#" },
-    ],
-  },
-  {
-    label: "Pricing",
-    children: [
-      { label: "Commissions", href: "#" },
-      { label: "Margin Rates", href: "#" },
-    ],
-  },
-  {
-    label: "Education",
-    children: [
-      { label: "Traders' Academy", href: "#" },
-      { label: "Webinars", href: "#" },
-    ],
-  },
-  {
-    label: "Support",
-    children: [
-      { label: "Contact Us", href: "#" },
-      { label: "Help Center", href: "#" },
+      { label: "Help Center", href: "#help" },
+      { label: "FAQs", href: "#faqs" },
+      { label: "Contact Us", href: "#contact" },
     ],
   },
   {
     label: "About Us",
     children: [
-      { label: "Company", href: "#" },
-      { label: "Careers", href: "#" },
+      { label: "Our Company", href: "#about" },
+      { label: "Our Mission", href: "#mission" },
     ],
   },
 ];
@@ -88,45 +73,21 @@ const DEFAULT_ITEMS: NavItem[] = [
 /* Icons                                                                      */
 /* -------------------------------------------------------------------------- */
 
-function Chevron({
-  open = false,
-  className = "",
-}: {
-  open?: boolean;
-  className?: string;
-}) {
+function Chevron({ open = false }: { open?: boolean }) {
   return (
     <svg
       viewBox="0 0 12 12"
       aria-hidden="true"
-      className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+      className={`h-3 w-3 transition-transform duration-200 ${
         open ? "rotate-180" : ""
-      } ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 4.25 6 8l4-3.75" />
-    </svg>
-  );
-}
-
-function TranslateIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
+      }`}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M3 5h9M7.5 3v2M5 5c.4 3 2.4 5.6 5.5 7M10.5 5c-.5 3.4-3 6.2-6.5 7.5" />
-      <path d="m12.5 21 4.25-10 4.25 10M13.9 17.7h5.7" />
+      <path d="M2 4.25 6 8l4-3.75" />
     </svg>
   );
 }
@@ -139,7 +100,7 @@ function MenuIcon({ open }: { open: boolean }) {
       className="h-6 w-6"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.7"
       strokeLinecap="round"
     >
       {open ? (
@@ -151,20 +112,41 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
+function ArrowUpRight() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 12 12 4M5 4h7v7" />
+    </svg>
+  );
+}
+
 /* -------------------------------------------------------------------------- */
 /* Logo                                                                       */
 /* -------------------------------------------------------------------------- */
 
-function Logo({ className = "" }: { className?: string }) {
+function Logo() {
   return (
     <a
       href="/"
-      aria-label="Interactive Brokers home"
-      className={`inline-flex items-center gap-1.5 text-white ${className}`}
+      aria-label="AvendCrest home"
+      className="group inline-flex shrink-0 items-center gap-2"
     >
-      <img src="/Avend Creast 8.svg" alt="" className="w-16"/>
+      <img
+        src="/Avend Creast 8.svg"
+        alt=""
+        className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10"
+      />
 
-      <span className="select-none text-[22px] leading-none tracking-tight sm:text-[30px]">
+      <span className="text-[22px] font-normal tracking-[-1.2px] text-[#14243A] sm:text-[26px]">
         <span className="font-bold">Avend</span>
         <span className="font-normal">Crest</span>
       </span>
@@ -173,7 +155,7 @@ function Logo({ className = "" }: { className?: string }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Desktop dropdown item                                                      */
+/* Desktop navigation item                                                    */
 /* -------------------------------------------------------------------------- */
 
 function DesktopItem({
@@ -192,16 +174,16 @@ function DesktopItem({
   const menuId = useId();
   const hasChildren = !!item.children?.length;
 
-  const base =
-    "group inline-flex items-center gap-2 whitespace-nowrap rounded px-1 py-2 text-[15px] font-medium text-white/95 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E1161F]";
+  const linkClass =
+    "inline-flex items-center gap-2 whitespace-nowrap py-5 text-[14px] font-medium text-[#475467] transition-colors hover:text-[#174B83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174B83]";
 
   if (!hasChildren) {
     return (
       <li>
         <a
           href={item.href ?? "#"}
-          className={base}
           onClick={onNavigate}
+          className={linkClass}
         >
           {item.label}
         </a>
@@ -217,7 +199,7 @@ function DesktopItem({
     >
       <button
         type="button"
-        className={base}
+        className={linkClass}
         aria-expanded={open}
         aria-controls={menuId}
         aria-haspopup="true"
@@ -226,26 +208,27 @@ function DesktopItem({
       >
         {item.label}
 
-        <Chevron open={open} className="text-white/80" />
+        <Chevron open={open} />
       </button>
 
       <div
         id={menuId}
-        className={`absolute left-1/2 top-full z-50 min-w-[200px] -translate-x-1/2 pt-2 transition duration-150 ${
+        className={`absolute left-1/2 top-full z-50 w-[240px] -translate-x-1/2 pt-2 transition-all duration-200 ${
           open
             ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-1 opacity-0 pointer-events-none"
+            : "invisible -translate-y-2 opacity-0 pointer-events-none"
         }`}
       >
-        <ul className="overflow-hidden rounded-md border border-white/10 bg-[#1f2329] py-1 shadow-2xl shadow-black/50">
+        <ul className="overflow-hidden rounded-xl border border-[#E7EBF0] bg-white p-2 shadow-[0_15px_45px_rgba(15,35,60,0.12)]">
           {item.children!.map((child) => (
             <li key={child.label}>
               <a
                 href={child.href}
                 onClick={onNavigate}
-                className="block px-4 py-2.5 text-sm text-white/85 transition-colors hover:bg-white/5 hover:text-white focus-visible:bg-white/10 focus-visible:outline-none"
+                className="flex items-center justify-between rounded-lg px-4 py-3 text-sm text-[#475467] transition-colors hover:bg-[#F1F5F9] hover:text-[#174B83] focus-visible:bg-[#F1F5F9] focus-visible:outline-none"
               >
                 {child.label}
+                <ArrowUpRight />
               </a>
             </li>
           ))}
@@ -256,7 +239,7 @@ function DesktopItem({
 }
 
 /* -------------------------------------------------------------------------- */
-/* NavBar                                                                     */
+/* Main Navbar                                                                */
 /* -------------------------------------------------------------------------- */
 
 export default function NavBar({
@@ -274,9 +257,7 @@ export default function NavBar({
   const drawerId = useId();
   const mobilePanelId = useId();
 
-  /* ------------------------------------------------------------------------ */
-  /* Close menus when clicking outside                                       */
-  /* ------------------------------------------------------------------------ */
+  /* Close menus when clicking outside or pressing Escape */
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -307,9 +288,7 @@ export default function NavBar({
     };
   }, []);
 
-  /* ------------------------------------------------------------------------ */
-  /* Lock body scrolling when mobile drawer is open                           */
-  /* ------------------------------------------------------------------------ */
+  /* Prevent background scrolling when mobile navigation is open */
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -323,73 +302,87 @@ export default function NavBar({
     };
   }, [mobileOpen]);
 
-  /* ------------------------------------------------------------------------ */
-  /* Close menus when navigating                                              */
-  /* ------------------------------------------------------------------------ */
-
   const closeMenus = () => {
     setOpenDesktop(null);
     setOpenMobile(null);
     setMobileOpen(false);
   };
 
-  /* ------------------------------------------------------------------------ */
-  /* Button styles                                                            */
-  /* ------------------------------------------------------------------------ */
+  /* Buttons */
 
   const loginBtn =
-    "inline-flex h-10 items-center justify-center border border-[#E1161F] px-5 text-[15px] text-[#E1161F] transition-colors hover:bg-[#E1161F]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer";
+    "inline-flex h-11 items-center justify-center rounded-md border border-[#D91222] px-5 text-sm font-semibold text-[#D91222] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D91222] cursor-pointer";
 
   const openBtn =
-    "inline-flex h-10 items-center justify-center border border-[#E1161F] bg-[#E1161F] px-5 text-[15px] font-medium text-[#1a0507] transition-colors hover:bg-[#f01b25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer";
+    "inline-flex h-11 items-center justify-center rounded-md bg-[#D91222] px-5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174B83] cursor-pointer";
 
-  /* ------------------------------------------------------------------------ */
-  /* Render                                                                   */
-  /* ------------------------------------------------------------------------ */
+  /* Render */
 
   return (
     <header
-      className={`relative w-full bg-[#181b20] font-sans text-white antialiased ${className}`}
+      className={`sticky top-0 z-50 w-full border-b border-[#E9EDF2] bg-white/95 font-sans text-[#14243A] antialiased backdrop-blur-xl ${className}`}
     >
       <nav
         ref={navRef}
-        aria-label="Main"
-        className="mx-auto w-full max-w-[1920px] px-4 sm:px-6 lg:px-8"
+        aria-label="Main navigation"
+        className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10"
       >
-        {/* Top row */}
+        {/* Main navigation row */}
 
-        <div className="flex items-center justify-between gap-4 py-4 lg:items-start lg:py-0 lg:pt-8">
-          <Logo className="lg:mt-0" />
+        <div className="flex min-h-[76px] items-center justify-between gap-4 lg:min-h-[88px]">
+          <Logo />
 
-          {/* Desktop action buttons */}
+          {/* Desktop navigation */}
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <button
-              type="button"
-              onClick={onLogin}
-              className={loginBtn}
-            >
-              Log In
-            </button>
+          <div className="hidden items-center gap-6 xl:flex">
+            <ul className="flex items-center gap-x-5 2xl:gap-x-8">
+              {items.map((item) => (
+                <DesktopItem
+                  key={item.label}
+                  item={item}
+                  open={openDesktop === item.label}
+                  onOpen={() => setOpenDesktop(item.label)}
+                  onClose={() =>
+                    setOpenDesktop((current) =>
+                      current === item.label ? null : current
+                    )
+                  }
+                  onNavigate={closeMenus}
+                />
+              ))}
+            </ul>
 
-            <button
-              type="button"
-              onClick={onOpenAccount}
-              className={openBtn}
-            >
-              Open Account
-            </button>
+            <div className="flex items-center gap-3 border-l border-[#E5E9EF] pl-6">
+              <button
+                type="button"
+                onClick={onLogin}
+                className={loginBtn}
+              >
+                Log In
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenAccount}
+                className={openBtn}
+              >
+                Get Started
+                <span className="ml-2">
+                  <ArrowUpRight />
+                </span>
+              </button>
+            </div>
           </div>
 
-          {/* Mobile controls */}
+          {/* Mobile / tablet controls */}
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <button
               type="button"
               onClick={onOpenAccount}
-              className={`${openBtn} !h-9 !px-3 !text-sm`}
+              className={`${openBtn} !h-10 !px-3 text-xs sm:!px-5 sm:!text-sm`}
             >
-              Open Account
+              Get Started
             </button>
 
             <button
@@ -401,52 +394,22 @@ export default function NavBar({
                 setMobileOpen((previous) => !previous);
                 setOpenMobile(null);
               }}
-              className="inline-flex h-10 w-10 items-center justify-center rounded text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E1161F]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#14243A] transition-colors hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#174B83]"
             >
               <MenuIcon open={mobileOpen} />
             </button>
           </div>
         </div>
 
-        {/* Desktop navigation */}
-
-        <div className="hidden items-center justify-end gap-8 pb-4 pt-3 lg:flex">
-          <ul className="flex items-center gap-x-7 xl:gap-x-10">
-            {items.map((item) => (
-              <DesktopItem
-                key={item.label}
-                item={item}
-                open={openDesktop === item.label}
-                onOpen={() => setOpenDesktop(item.label)}
-                onClose={() =>
-                  setOpenDesktop((current) =>
-                    current === item.label ? null : current
-                  )
-                }
-                onNavigate={closeMenus}
-              />
-            ))}
-          </ul>
-
-          <button
-            type="button"
-            aria-label="Change language"
-            onClick={onLanguageClick}
-            className="inline-flex h-7 w-10 items-center justify-center rounded-md border border-white/70 text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E1161F]"
-          >
-            <TranslateIcon className="h-[18px] w-[18px]" />
-          </button>
-        </div>
-
-        {/* Mobile drawer */}
+        {/* Mobile navigation drawer */}
 
         <div
           id={drawerId}
-          className={`lg:hidden ${
-            mobileOpen ? "block" : "hidden"
-          } absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-white/10 bg-[#181b20] shadow-2xl shadow-black/60`}
+          className={`xl:hidden ${
+            mobileOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"
+          } absolute inset-x-0 top-full max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-[#E9EDF2] bg-white shadow-[0_20px_35px_rgba(15,35,60,0.12)] transition-opacity duration-200`}
         >
-          <ul className="px-4 py-2 sm:px-6">
+          <ul className="px-5 py-3 sm:px-8">
             {items.map((item, index) => {
               const isOpen = openMobile === item.label;
               const panelId = `${mobilePanelId}-${index}`;
@@ -454,7 +417,7 @@ export default function NavBar({
               return (
                 <li
                   key={item.label}
-                  className="border-b border-white/10 last:border-b-0"
+                  className="border-b border-[#EDF0F4] last:border-b-0"
                 >
                   {item.children?.length ? (
                     <>
@@ -463,32 +426,27 @@ export default function NavBar({
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() =>
-                          setOpenMobile(
-                            isOpen ? null : item.label
-                          )
+                          setOpenMobile(isOpen ? null : item.label)
                         }
-                        className="flex w-full items-center justify-between py-4 text-left text-base font-medium"
+                        className="flex w-full items-center justify-between py-4 text-left text-[15px] font-semibold text-[#26364A] transition-colors hover:text-[#174B83]"
                       >
                         {item.label}
 
-                        <Chevron
-                          open={isOpen}
-                          className="h-4 w-4"
-                        />
+                        <Chevron open={isOpen} />
                       </button>
 
                       <ul
                         id={panelId}
                         className={`${
                           isOpen ? "block" : "hidden"
-                        } pb-3 pl-3`}
+                        } space-y-1 pb-4 pl-3`}
                       >
                         {item.children.map((child) => (
                           <li key={child.label}>
                             <a
                               href={child.href}
                               onClick={closeMenus}
-                              className="block py-2.5 text-[15px] text-white/75 transition-colors hover:text-white"
+                              className="block rounded-md px-3 py-3 text-sm text-[#667085] transition-colors hover:bg-[#F1F5F9] hover:text-[#174B83]"
                             >
                               {child.label}
                             </a>
@@ -500,7 +458,7 @@ export default function NavBar({
                     <a
                       href={item.href ?? "#"}
                       onClick={closeMenus}
-                      className="block py-4 text-base font-medium"
+                      className="block py-4 text-[15px] font-semibold text-[#26364A]"
                     >
                       {item.label}
                     </a>
@@ -512,7 +470,7 @@ export default function NavBar({
 
           {/* Mobile bottom actions */}
 
-          <div className="flex items-center gap-3 border-t border-white/10 px-4 py-4 sm:px-6">
+          <div className="flex gap-3 border-t border-[#E9EDF2] bg-[#F8FAFC] px-5 py-5 sm:px-8">
             <button
               type="button"
               onClick={() => {
@@ -526,14 +484,14 @@ export default function NavBar({
 
             <button
               type="button"
-              aria-label="Change language"
               onClick={() => {
                 closeMenus();
                 onLanguageClick?.();
               }}
-              className="inline-flex h-10 w-12 items-center justify-center rounded-md border border-white/70 text-white transition-colors hover:bg-white/10"
+              className="inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-md border border-[#DCE3EB] text-sm font-semibold text-[#174B83] hover:bg-white"
+              aria-label="Change language"
             >
-              <TranslateIcon className="h-5 w-5" />
+              EN
             </button>
           </div>
         </div>

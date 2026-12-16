@@ -1,138 +1,141 @@
-import type { ReactNode } from "react";
 
-export interface Stat {
-  /** Small line above the figure */
-  before?: ReactNode;
-  /** The large figure */
+import React from "react";
+
+export interface FinancialStrengthStat {
   value: string;
-  /** Small line under the figure */
-  after?: ReactNode;
+  label: string;
+  description?: string;
 }
 
 export interface FinancialStrengthProps {
   eyebrow?: string;
   title?: string;
   description?: string;
-  badge?: string;
-  stats?: Stat[];
-  linkLabel?: string;
-  linkHref?: string;
+  stats?: FinancialStrengthStat[];
   className?: string;
 }
 
-const Sup = ({ children }: { children: string }) => (
-  <sup className="align-super text-[0.65em] leading-none">{children}</sup>
-);
-
-const DEFAULT_STATS: Stat[] = [
-  { before: "Trusted by over", value: "5 Million", after: <>clients worldwide<Sup>6</Sup></> },
-  { before: "Executing more than", value: "4 Million", after: <>trades daily<Sup>6</Sup></> },
-  { before: "Nasdaq-listed", value: "IBKR" },
-  { before: "Member of the", value: "S&P500" },
-  { before: <>Client assets<Sup>6</Sup> over</>, value: "$964 Billion" },
-  { before: <>Total equity<Sup>6</Sup> exceeding</>, value: "$23 Billion" },
+const defaultStats: FinancialStrengthStat[] = [
   {
-    before: "Over",
-    value: "$5 Million",
-    after: <>In account protection coverage for uninvested cash<Sup>5</Sup></>,
+    value: "01",
+    label: "Transparency",
+    description:
+      "Clear information about investment options, fees, and applicable terms.",
   },
-  { before: "Nearly", value: "50 Years", after: "of Innovation" },
+  {
+    value: "02",
+    label: "Account visibility",
+    description:
+      "Access your account information and review your investment activity.",
+  },
+  {
+    value: "03",
+    label: "Responsible decisions",
+    description:
+      "Understand the risks and make decisions based on your own financial goals.",
+  },
 ];
 
-function ShieldCheckIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path
-        d="M12 2 3.500 5.200v6c0 5 3.600 9 8.500 10.800 4.900-1.800 8.500-5.800 8.500-10.800v-6L12 2Z"
-        fill="currentColor"
-      />
-      <path
-        d="m8 12.200 2.800 2.800 5.200-5.600"
-        fill="none"
-        stroke="#15181e"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowRight() {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m4.25 2 4 4-4 4" />
-    </svg>
-  );
-}
-
-export default function FinancialStrength({
-  eyebrow = "Financial Strength",
-  title = "Security You Can Trust",
-  description = "Your assets are backed by strong capital, automated risk controls, and a commitment to transparency.",
-  badge = "IBKR at a Glance",
-  stats = DEFAULT_STATS,
-  linkLabel = "IBKR Strength and Security",
-  linkHref = "#",
+const FinancialStrength: React.FC<FinancialStrengthProps> = ({
+  eyebrow = "The AvendCrest Standard",
+  title = "Built Around Transparency and Accountability.",
+  description = "Trust is earned through clear communication, responsible practices, and access to the information needed to make informed decisions. We aim to make your experience straightforward at every step.",
+  stats = defaultStats,
   className = "",
-}: FinancialStrengthProps) {
+}) => {
   return (
     <section
-      aria-labelledby="strength-heading"
-      className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
+      className={`relative overflow-hidden bg-[#15181e] px-5 py-20 sm:px-8 lg:px-12 lg:py-28 ${className}`}
     >
-      <div className="mx-auto flex w-full max-w-[1300px] flex-col items-center px-5 py-12 text-center sm:px-8 sm:py-16 lg:py-20">
-        <p className="flex items-center gap-2 text-sm font-semibold">
-          <ShieldCheckIcon className="h-5 w-5 text-[#3b82f6]" />
-          {eyebrow}
-        </p>
+      {/* Background lighting */}
+      <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#D91222]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#3B82F6]/10 blur-[140px]" />
 
-        <h2
-          id="strength-heading"
-          className="mt-8 text-balance text-[30px] font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[40px]"
-        >
-          {title}
-        </h2>
+      <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+        {/* Main content */}
+        <div>
+          <span className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+            <span className="h-px w-7 bg-[#D91222]" />
+            {eyebrow}
+          </span>
 
-        <p className="mt-4 max-w-[520px] text-balance text-[15px] leading-7 sm:text-base lg:text-[17px]">
-          {description}
-        </p>
+          <h2 className="max-w-xl text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {title}
+          </h2>
 
-        <span className="mt-5 rounded-full bg-[#23262b] px-4 py-2 text-[11px] font-semibold">
-          {badge}
-        </span>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-[#ADAEB0] sm:text-base">
+            {description}
+          </p>
 
-        <ul className="mt-12 grid w-full grid-cols-2 gap-x-4 gap-y-12 sm:mt-14 lg:grid-cols-4 lg:gap-y-16">
-          {stats.map((s, i) => (
-            <li key={i} className="flex flex-col items-center px-1">
-              {s.before && <p className="text-xs sm:text-[13px]">{s.before}</p>}
-              <p className="mt-1 text-[28px] font-light leading-tight tracking-tight sm:text-4xl lg:text-[40px]">
-                {s.value}
-              </p>
-              {s.after && (
-                <p className="mt-1 max-w-[260px] text-xs leading-[1.5] sm:text-[13px]">{s.after}</p>
-              )}
-            </li>
+          <div className="mt-9 flex items-center gap-3">
+            <span className="h-10 w-1 rounded-full bg-[#D91222]" />
+            <p className="max-w-md text-sm leading-6 text-white/80">
+              Understand what you're investing in, the terms that apply,
+              and the risks involved.
+            </p>
+          </div>
+        </div>
+
+        {/* Information cards */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {stats.map((stat, index) => (
+            <article
+              key={`${stat.label}-${index}`}
+              className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#1c2635] to-[#11151c] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-7 ${
+                index === 0 ? "sm:col-span-2" : ""
+              }`}
+            >
+              <div
+                className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full blur-[70px] ${
+                  index === 1 ? "bg-[#3B82F6]/10" : "bg-[#D91222]/10"
+                }`}
+              />
+
+              <div className="relative">
+                <div className="mb-8 flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#777d87]">
+                    AvendCrest
+                  </span>
+
+                  <span className="text-sm font-medium text-[#D91222]">
+                    {stat.value}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-semibold text-white sm:text-2xl">
+                  {stat.label}
+                </h3>
+
+                {stat.description && (
+                  <p className="mt-3 max-w-md text-sm leading-6 text-[#ADAEB0]">
+                    {stat.description}
+                  </p>
+                )}
+
+                <div className="mt-7 h-px w-full bg-white/[0.08]">
+                  <div
+                    className={`h-px w-1/4 transition-all duration-500 group-hover:w-1/2 ${
+                      index === 1 ? "bg-[#3B82F6]" : "bg-[#D91222]"
+                    }`}
+                  />
+                </div>
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
+      </div>
 
-        <a
-          href={linkHref}
-          className="group mt-12 inline-flex items-center gap-2 rounded text-xs font-semibold text-white transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-14"
-        >
-          {linkLabel}
-          <ArrowRight />
-        </a>
+      {/* Risk notice */}
+      <div className="relative mx-auto mt-14 max-w-7xl border-t border-white/[0.08] pt-6">
+        <p className="max-w-4xl text-xs leading-6 text-[#777d87]">
+          All investments involve risk, and losses are possible. Past
+          performance does not guarantee future results. Review the
+          relevant investment documentation and terms before committing
+          funds.
+        </p>
       </div>
     </section>
   );
-}
+};
+
+export default FinancialStrength;

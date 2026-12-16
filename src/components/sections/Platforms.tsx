@@ -1,129 +1,154 @@
+
+import React from "react";
+
 export interface PlatformLink {
   label: string;
   href: string;
-  /** Tailwind text colour class for the arrow icon */
   accent?: string;
 }
 
 export interface PlatformsProps {
-  /** Your devices image (laptop + tablet + phone) */
   imageSrc: string;
   imageAlt?: string;
   eyebrow?: string;
-  /** Heading lines; each string is rendered on its own line on larger screens */
   titleLines?: string[];
   description?: string[];
   links?: PlatformLink[];
   className?: string;
 }
 
-const DEFAULT_LINKS: PlatformLink[] = [
-  { label: "IBKR Desktop", href: "#", accent: "text-[#3b82f6]" },
-  { label: "Client Portal", href: "#", accent: "text-[#f5b301]" },
-  { label: "IBKR Mobile", href: "#", accent: "text-[#e1597a]" },
-  { label: "Trader Workstation", href: "#", accent: "text-white" },
+const defaultLinks: PlatformLink[] = [
+  {
+    label: "Client Dashboard",
+    href: "/dashboard",
+    accent: "#3B82F6",
+  },
+  {
+    label: "Investment Plans",
+    href: "/investment-plans",
+    accent: "#D9A441",
+  },
+  {
+    label: "Digital Assets",
+    href: "/digital-assets",
+    accent: "#D91222",
+  },
+  {
+    label: "Portfolio Overview",
+    href: "/dashboard",
+    accent: "#FFFFFF",
+  },
 ];
 
-function PlatformsIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {/* Up / down arrows */}
-      <path d="M8 20V4M4.5 7.500 8 4l3.500 3.500" />
-      <path d="M16 4v16M12.500 16.500 16 20l3.500-3.500" />
-    </svg>
-  );
-}
-
-function ArrowRight({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className={`h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m4.25 2 4 4-4 4" />
-    </svg>
-  );
-}
-
-export default function Platforms({
+const Platforms: React.FC<PlatformsProps> = ({
   imageSrc,
-  imageAlt = "Interactive Brokers trading platforms on laptop, tablet and phone",
-  eyebrow = "IBKR Platforms",
-  titleLines = ["Institutional-Grade Tools.", "Built for You."],
+  imageAlt = "AvendCrest investment platform interface",
+  eyebrow = "The AvendCrest Experience",
+  titleLines = ["Your Investments.", "One Connected Platform."],
   description = [
-    "Lightning-fast, advanced trading platforms",
-    "for precision and insight — on any device.",
+    "Access your investment information, explore opportunities, and manage your portfolio through one connected experience.",
+    "AvendCrest brings essential account tools together to help you stay informed and in control.",
   ],
-  links = DEFAULT_LINKS,
+  links = defaultLinks,
   className = "",
-}: PlatformsProps) {
+}) => {
   return (
     <section
-      aria-labelledby="platforms-heading"
-      className={`w-full overflow-hidden bg-[#15181e] font-sans text-white antialiased ${className}`}
+      className={`relative overflow-hidden bg-[#15181e] px-5 py-20 sm:px-8 lg:px-12 lg:py-28 ${className}`}
     >
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pb-12 pt-10 text-center sm:px-8 sm:pb-16 sm:pt-12 lg:pb-20">
-        <p className="flex items-center gap-2 text-sm font-semibold">
-          <PlatformsIcon className="h-5 w-5 text-[#3b82f6]" />
-          {eyebrow}
-        </p>
+      {/* Ambient background lighting */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#3B82F6]/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-[#D91222]/10 blur-[130px]" />
 
-        <h2
-          id="platforms-heading"
-          className="mt-8 text-balance text-[30px] font-semibold leading-[1.15] tracking-tight sm:mt-10 sm:text-4xl lg:text-5xl"
-        >
-          {titleLines.map((line, i) => (
-            <span key={i} className="block">
-              {line}
-            </span>
-          ))}
-        </h2>
+      <div className="relative mx-auto max-w-7xl">
+        {/* Section heading */}
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <span className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+            <span className="h-px w-7 bg-[#D91222]" />
+            {eyebrow}
+            <span className="h-px w-7 bg-[#D91222]" />
+          </span>
 
-        <p className="mt-5 max-w-[520px] text-balance text-sm leading-6 sm:mt-6 sm:text-base sm:leading-7">
-          {description.map((line, i) => (
-            <span key={i} className="sm:block">
-              {line}{" "}
-            </span>
-          ))}
-        </p>
+          <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {titleLines.map((line, index) => (
+              <React.Fragment key={`${line}-${index}`}>
+                {line}
+                {index !== titleLines.length - 1 && <br />}
+              </React.Fragment>
+            ))}
+          </h2>
 
-        <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-6 sm:gap-x-8">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                className="group inline-flex items-center gap-2 rounded text-xs font-semibold text-white transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-[13px]"
+          <div className="mx-auto mt-6 max-w-2xl space-y-3">
+            {description.map((paragraph, index) => (
+              <p
+                key={index}
+                className="text-sm leading-7 text-[#ADAEB0] sm:text-base"
               >
-                {l.label}
-                <ArrowRight className={l.accent ?? "text-white"} />
-              </a>
-            </li>
-          ))}
-        </ul>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
 
-        <img
-          src={imageSrc}
-          alt={imageAlt}
-          loading="lazy"
-          decoding="async"
-          className="mt-10 h-auto w-full max-w-[920px] select-none sm:mt-14"
-        />
+        {/* Platform links */}
+        <div className="mb-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mb-16 lg:grid-cols-4">
+          {links.map((link, index) => (
+            <a
+              key={`${link.label}-${index}`}
+              href={link.href}
+              className="group flex min-h-[76px] items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-gradient-to-br from-[#1c2635] to-[#171c25] px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-[#202938]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_12px_currentColor]"
+                  style={{
+                    backgroundColor: link.accent || "#D91222",
+                    color: link.accent || "#D91222",
+                  }}
+                />
+
+                <span className="truncate text-sm font-semibold text-white transition-colors group-hover:text-white/80 sm:text-base">
+                  {link.label}
+                </span>
+              </div>
+
+              <span className="shrink-0 text-lg text-[#ADAEB0] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#D91222]">
+                →
+              </span>
+            </a>
+          ))}
+        </div>
+
+        {/* Platform image */}
+        <div className="relative">
+          <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-r from-[#D91222]/10 via-transparent to-[#3B82F6]/10 blur-2xl" />
+
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0f1115] shadow-2xl shadow-black/40">
+            <div className="flex h-11 items-center justify-between border-b border-white/[0.08] bg-[#11151c] px-4 sm:px-6">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#D91222]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#D9A441]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
+              </div>
+
+              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#777d87] sm:text-xs">
+                AvendCrest Platform
+              </span>
+
+              <span className="w-10" />
+            </div>
+
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              loading="lazy"
+              className="block h-auto max-h-[680px] w-full object-cover object-top"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default Platforms;

@@ -1,80 +1,108 @@
-import type { ReactNode } from "react";
+
+import React from "react";
+
+export interface Disclosure {
+  title: string;
+  content: string;
+}
 
 export interface DisclosuresProps {
   title?: string;
-  /** Date shown in disclosure 1, e.g. "November 13, 2026" */
-  asOfDate?: string;
-  /** Provide your own list items to replace the defaults entirely */
-  items?: ReactNode[];
+  description?: string;
+  disclosures?: Disclosure[];
   className?: string;
 }
 
-function A({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      className="underline underline-offset-2 transition-colors hover:text-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-    >
-      {children}
-    </a>
-  );
-}
+const defaultDisclosures: Disclosure[] = [
+  {
+    title: "Investment Risk",
+    content:
+      "All investments involve risk, including the possible loss of some or all of the capital invested. The value of investments can rise or fall, and past performance is not a reliable indicator of future results.",
+  },
+  {
+    title: "No Guaranteed Returns",
+    content:
+      "No investment return is guaranteed unless explicitly stated in applicable, verified product documentation. Be cautious of claims suggesting that an investment is risk-free or that profits are certain.",
+  },
+  {
+    title: "Independent Decisions",
+    content:
+      "Information provided through the platform should not be treated as a substitute for independent research or professional financial advice. Consider your financial circumstances, objectives, and risk tolerance before making an investment decision.",
+  },
+  {
+    title: "Product Terms and Fees",
+    content:
+      "Investment options may have different eligibility requirements, fees, holding periods, withdrawal conditions, and other terms. Review the relevant product documentation carefully before participating.",
+  },
+  {
+    title: "Digital Asset Risk",
+    content:
+      "Digital assets can be highly volatile and may involve additional risks, including liquidity, technology, custody, and regulatory risks. Only consider exposure after understanding the risks involved.",
+  },
+];
 
-export default function Disclosures({
-  title = "Disclosures",
-  asOfDate = "November 13, 2026",
-  items,
+const Disclosures: React.FC<DisclosuresProps> = ({
+  title = "Important Information & Disclosures",
+  description = "Please take time to review the following information before using AvendCrest or making an investment decision.",
+  disclosures = defaultDisclosures,
   className = "",
-}: DisclosuresProps) {
-  const defaultItems: ReactNode[] = [
-    <>
-      Restrictions apply. See additional information on <A href="#">interest rates</A>. Credit
-      interest rate as of {asOfDate}.
-    </>,
-    <>
-      For complete information, see our <A href="#">margin rate comparison</A>.
-    </>,
-    <>
-      IBKR Lite provides commission-free trades in US exchange-listed stocks and ETFs. For complete
-      information, see <A href="#">ibkr.com/commissions</A>.
-    </>,
-    <>
-      Fixed rate pricing. For more information, <A href="#">see pricing</A>.
-    </>,
-    <>
-      Participation in the <A href="#">Insured Bank Deposit Sweep Program</A> required; restrictions
-      apply.
-    </>,
-    <>
-      For additional information and the latest quarterly metrics for Interactive Brokers Group and
-      its affiliates, visit <A href="#">Quarterly Earnings on Investor Relations</A>. The number of
-      client accounts displayed includes all account types across all IBG affiliates.
-    </>,
-  ];
-
-  const list = items ?? defaultItems;
-
+}) => {
   return (
     <section
-      aria-labelledby="disclosures-heading"
-      className={`w-full bg-[#1a1d22] font-sans text-white antialiased ${className}`}
+      className={`relative overflow-hidden bg-[#0f1115] px-5 py-16 sm:px-8 lg:px-12 lg:py-20 ${className}`}
     >
-      <div className="mx-auto w-full max-w-[1250px] px-5 py-10 sm:px-8 sm:py-12 lg:px-[110px] lg:py-14">
-        <h2 id="disclosures-heading" className="text-xs font-semibold sm:text-[13px]">
-          {title}
-        </h2>
+      <div className="pointer-events-none absolute -right-40 top-0 h-80 w-80 rounded-full bg-[#3B82F6]/[0.07] blur-[120px]" />
 
-        <ol className="mt-5 space-y-3 text-xs leading-5 sm:text-[13px]">
-          {list.map((item, i) => (
-            <li key={i} className="flex gap-3">
-              <span aria-hidden="true" className="w-4 shrink-0 text-right tabular-nums">
-                {i + 1}.
-              </span>
-              <span className="min-w-0 flex-1">{item}</span>
-            </li>
+      <div className="relative mx-auto max-w-7xl">
+        <div className="mb-10 max-w-3xl">
+          <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+            <span className="h-px w-7 bg-[#D91222]" />
+            Important Information
+          </span>
+
+          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            {title}
+          </h2>
+
+          <p className="mt-4 text-sm leading-7 text-[#ADAEB0] sm:text-base">
+            {description}
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {disclosures.map((disclosure, index) => (
+            <article
+              key={`${disclosure.title}-${index}`}
+              className="rounded-xl border border-white/[0.08] bg-gradient-to-br from-[#191f2a] to-[#11151c] p-5 sm:p-6"
+            >
+              <div className="mb-4 flex items-start gap-3">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D91222]/30 bg-[#D91222]/10 text-xs font-semibold text-[#D91222]">
+                  {index + 1}
+                </span>
+
+                <h3 className="text-base font-semibold text-white">
+                  {disclosure.title}
+                </h3>
+              </div>
+
+              <p className="pl-10 text-sm leading-7 text-[#ADAEB0]">
+                {disclosure.content}
+              </p>
+            </article>
           ))}
-        </ol>
+        </div>
+
+        <div className="mt-8 border-t border-white/[0.08] pt-6">
+          <p className="text-xs leading-6 text-[#777d87]">
+            This information is general in nature and does not describe
+            every risk or condition that may apply to a particular
+            investment. Always consult the applicable product terms and
+            documentation.
+          </p>
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default Disclosures;
