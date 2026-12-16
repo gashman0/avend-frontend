@@ -13,6 +13,9 @@ const routes = {
         wallet: '/wallet',
         investmenstPlans: '/investment-plans',
         userInvestments: '/investments',
+        userInvestmentDetails: (investmentId: string) => `/investments/${encodeURIComponent(investmentId)}`,
+        userInvestmentROIHistory: (investmentId: string) =>`/investments/${encodeURIComponent(investmentId)}/roi-history`,
+
         userTransactions: '/transactions',
 
         depositWallets: '/deposit-wallets',

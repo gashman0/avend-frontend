@@ -28,6 +28,31 @@ export const userInvestments = async () => {
   return response.data;
 };
 
+export const userInvestmentDetails = async (
+  investmentId: string
+) => {
+  const response = await api.get(
+    routes.dashboard.userInvestmentDetails(investmentId)
+  );
+
+  return response.data;
+};
+
+export const userInvestmentROIHistory = async (
+  investmentId: string,
+  page = 1,
+  limit = 10
+) => {
+  const response = await api.get(
+    routes.dashboard.userInvestmentROIHistory(investmentId),
+    {
+      params: { page, limit },
+    }
+  );
+
+  return response.data;
+};
+
 export const userTransactions = async () => {
   const response = await api.get(routes.dashboard.userTransactions);
   return response.data;

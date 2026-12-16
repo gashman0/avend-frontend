@@ -14,10 +14,11 @@ import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Wallet from "./pages/Dashboard/Wallet";
 import InvestmentPlans from "./pages/Dashboard/InvestmentPlans";
-import InvestmentDetails from "./pages/Dashboard/InvestmentDetails";
+import InvestmentPlanDetails from "./pages/Dashboard/InvestmentPlanDetails";
 import InvestmentAmount from "./pages/Dashboard/InvestmentAmount";
 import InvestmentReview from "./pages/Dashboard/InvestmentReview";
 import Investments from "./pages/Dashboard/Investments";
+import InvestmentDetails from "./pages/Dashboard/InvestmentDetails";
 import Transactions from "./pages/Dashboard/Transactions";
 import Referrals from "./pages/Dashboard/Referrals";
 import Deposit from "./pages/Dashboard/Deposit";
@@ -41,10 +42,15 @@ const router = createBrowserRouter(
         <Route path="/dashboard/wallet/deposit/:asset" element={<DepositDetails />} />
         <Route path="/dashboard/wallet/deposit/confirmation" element={<DepositConfirmation />} />
         <Route path="/dashboard/plans" element={<InvestmentPlans /> } />
-        <Route path="/dashboard/investments/details" element={<InvestmentDetails /> } />
+        <Route path="/dashboard/investments/details" element={<InvestmentPlanDetails /> } />
         <Route path="/dashboard/investments/amount" element={<InvestmentAmount /> } />
         <Route path="/dashboard/investments/review" element={<InvestmentReview /> } />
         <Route path="/dashboard/investments" element={<Investments /> } />
+        <Route
+          path="/dashboard/investments/:investmentId"
+          element={<InvestmentDetails />}
+        />
+
         <Route path="/dashboard/transactions" element={<Transactions /> } />
         <Route path="/dashboard/referrals" element={<Referrals /> } />
 

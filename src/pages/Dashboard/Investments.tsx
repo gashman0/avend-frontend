@@ -1,15 +1,16 @@
 
 import {
   TrendingUp,
-  Clock3,
   CalendarDays,
   Wallet,
   ArrowUpRight,
   ChartNoAxesCombined,
-  CircleCheck,
   CircleAlert,
   Hourglass,
+  ChevronRight,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
 import { useGetUserInvestments } from "../../network/me/queries";
 
 const formatCurrency = (amount: number) =>
@@ -17,7 +18,7 @@ const formatCurrency = (amount: number) =>
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 2,
-  }).format(amount);
+  }).format(amount || 0);
 
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString("en-US", {
@@ -27,15 +28,17 @@ const formatDate = (date: string) =>
   });
 
 const Investments = () => {
-  const {
-    data,
-    isLoading,
-    isError,
-    refetch,
-  } = useGetUserInvestments();
+  const navigate = useNavigate();
+
+  const { data, isLoading, isError, refetch } =
+    useGetUserInvestments();
 
   const investments = data?.investments ?? [];
   const summary = data?.summary;
+
+  const openInvestment = (investmentId: string) => {
+    navigate(`/dashboard/investments/${investmentId}`);
+  };
 
   return (
     <div className="space-y-8 text-white">
@@ -43,7 +46,7 @@ const Investments = () => {
       <div>
         <h2 className="text-2xl font-semibold">My Investments</h2>
         <p className="mt-1 text-sm text-white/45">
-          Monitor your active investments, ROI earnings and maturity dates.
+          Manage your investments and monitor their performance.
         </p>
       </div>
 
@@ -86,65 +89,34 @@ const Investments = () => {
         <>
           {/* Summary cards */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-white/45">Total Invested</p>
-                <Wallet size={19} className="text-white/40" />
-              </div>
+            <SummaryCard
+              label="Total Invested"
+              value={formatCurrency(summary?.totalInvested ?? 0)}
+              description="Across all investments"
+              icon={<Wallet size={19} />}
+            />
 
-              <h3 className="mt-4 text-2xl font-semibold">
-                {formatCurrency(summary?.totalInvested ?? 0)}
-              </h3>
+            <SummaryCard
+              label="Active Principal"
+              value={formatCurrency(summary?.activePrincipal ?? 0)}
+              description="Currently invested"
+              icon={<ChartNoAxesCombined size={19} />}
+            />
 
-              <p className="mt-2 text-xs text-white/35">
-                Across all investments
-              </p>
-            </div>
+            <SummaryCard
+              label="ROI Earned"
+              value={formatCurrency(summary?.totalRoiEarned ?? 0)}
+              description="ROI credited to your wallet"
+              icon={<TrendingUp size={19} className="text-emerald-400" />}
+              valueClass="text-emerald-400"
+            />
 
-            <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-white/45">Active Principal</p>
-                <ChartNoAxesCombined size={19} className="text-white/40" />
-              </div>
-
-              <h3 className="mt-4 text-2xl font-semibold">
-                {formatCurrency(summary?.activePrincipal ?? 0)}
-              </h3>
-
-              <p className="mt-2 text-xs text-white/35">
-                Currently invested
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-white/45">ROI Earned</p>
-                <TrendingUp size={19} className="text-emerald-400" />
-              </div>
-
-              <h3 className="mt-4 text-2xl font-semibold text-emerald-400">
-                {formatCurrency(summary?.totalRoiEarned ?? 0)}
-              </h3>
-
-              <p className="mt-2 text-xs text-white/35">
-                ROI credited or earned to date
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-white/45">Active Investments</p>
-                <Hourglass size={19} className="text-white/40" />
-              </div>
-
-              <h3 className="mt-4 text-2xl font-semibold">
-                {summary?.activeInvestmentCount ?? 0}
-              </h3>
-
-              <p className="mt-2 text-xs text-white/35">
-                Currently running
-              </p>
-            </div>
+            <SummaryCard
+              label="Active Investments"
+              value={String(summary?.activeInvestmentCount ?? 0)}
+              description="Currently running"
+              icon={<Hourglass size={19} />}
+            />
           </div>
 
           {/* Investment list */}
@@ -155,199 +127,84 @@ const Investments = () => {
               </h3>
 
               <p className="mt-1 text-sm text-white/40">
-                View the progress of each investment.
+                Select an investment to view its full details and ROI history.
               </p>
             </div>
 
             {investments.length > 0 ? (
-              <div className="space-y-5">
-                {investments.map((investment) => {
-                  const progress =
-                    investment.duration > 0
-                      ? Math.min(
-                          (investment.elapsedDays / investment.duration) * 100,
-                          100
-                        )
-                      : 0;
+              <div className="space-y-3">
+                {investments.map((investment: any) => {
+                  const status = String(investment.status).toLowerCase();
 
-                  const isActive = investment.status === "Active";
-                  const isMatured = investment.status === "Matured";
-                  const isCancelled = investment.status === "Cancelled";
+                  const isActive = status === "active";
+                  const isCompleted =
+                    status === "completed" || status === "matured";
+                  const isCancelled = status === "cancelled";
 
                   return (
-                    <div
+                    <button
                       key={investment._id}
-                      className="rounded-xl border border-white/10 bg-[#1B1F27] p-5 sm:p-6"
+                      type="button"
+                      onClick={() => openInvestment(investment.id || investment._id)}
+                      className="group w-full rounded-xl border border-white/10 bg-[#1B1F27] p-4 text-left transition hover:border-white/20 hover:bg-[#20252E] sm:p-5"
                     >
-                      {/* Card heading */}
-                      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <h4 className="text-lg font-semibold">
-                              {investment.plan} Plan
-                            </h4>
-
-                            <span
-                              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
-                                isActive
-                                  ? "bg-emerald-500/10 text-emerald-400"
-                                  : isMatured
-                                    ? "bg-blue-500/10 text-blue-400"
-                                    : "bg-red-500/10 text-red-400"
-                              }`}
-                            >
-                              {isActive ? (
-                                <Hourglass size={13} />
-                              ) : isMatured ? (
-                                <CircleCheck size={13} />
-                              ) : (
-                                <CircleAlert size={13} />
-                              )}
-
-                              {investment.status}
-                            </span>
+                      <div className="flex items-center justify-between gap-4">
+                        {/* Investment information */}
+                        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E1161F]/10 text-sm font-bold text-[#E1161F]">
+                            {investment.asset}
                           </div>
 
-                          <p className="mt-1 text-xs text-white/40">
-                            Reference: {investment.id}
-                          </p>
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h4 className="truncate text-sm font-semibold sm:text-base">
+                                {investment.plan} Plan
+                              </h4>
+
+                              <span
+                                className={`rounded-full px-2.5 py-1 text-[10px] font-medium ${
+                                  isActive
+                                    ? "bg-emerald-500/10 text-emerald-400"
+                                    : isCompleted
+                                      ? "bg-blue-500/10 text-blue-400"
+                                      : isCancelled
+                                        ? "bg-red-500/10 text-red-400"
+                                        : "bg-white/10 text-white/60"
+                                }`}
+                              >
+                                {investment.status}
+                              </span>
+                            </div>
+
+                            <p className="mt-1 text-xs text-white/40">
+                              {investment.asset} · Ref: {investment.id}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="sm:text-right">
-                          <p className="text-xs text-white/40">
-                            Invested Principal
-                          </p>
+                        {/* Principal and maturity */}
+                        <div className="flex shrink-0 items-center gap-3">
+                          <div className="text-right">
+                            <p className="text-[10px] text-white/40 sm:text-xs">
+                              Invested
+                            </p>
 
-                          <p className="mt-1 text-xl font-semibold">
-                            {formatCurrency(investment.principal)}
-                          </p>
+                            <p className="mt-1 text-sm font-semibold sm:text-base">
+                              {formatCurrency(investment.principal)}
+                            </p>
 
-                          <p className="mt-1 text-xs text-white/40">
-                            {investment.amount} {investment.asset}
-                          </p>
-                        </div>
-                      </div>
+                            <p className="mt-1 text-[10px] text-white/40 sm:text-xs">
+                              Matures {formatDate(investment.maturityDate)}
+                            </p>
+                          </div>
 
-                      <div className="my-5 border-t border-white/10" />
-
-                      {/* Investment metrics */}
-                      <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-                        <div>
-                          <p className="text-xs text-white/40">
-                            ROI Earned
-                          </p>
-
-                          <p className="mt-2 font-semibold text-emerald-400">
-                            {formatCurrency(investment.roiEarned)}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p className="text-xs text-white/40">
-                            Daily ROI Credit
-                          </p>
-
-                          <p className="mt-2 font-semibold">
-                            {formatCurrency(investment.dailyRoi)}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p className="text-xs text-white/40">
-                            ROI Rate
-                          </p>
-
-                          <p className="mt-2 font-semibold">
-                            {investment.roiRate}% daily
-                          </p>
-                        </div>
-
-                        <div>
-                          <p className="text-xs text-white/40">
-                            Duration
-                          </p>
-
-                          <p className="mt-2 font-semibold">
-                            {investment.duration} days
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Progress */}
-                      <div className="mt-7">
-                        <div className="mb-3 flex items-center justify-between">
-                          <p className="text-sm font-medium">
-                            Investment Progress
-                          </p>
-
-                          <p className="text-sm text-white/50">
-                            {progress.toFixed(0)}%
-                          </p>
-                        </div>
-
-                        <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                          <div
-                            className="h-full rounded-full bg-[#E1161F] transition-all"
-                            style={{ width: `${progress}%` }}
+                          <ChevronRight
+                            size={19}
+                            className="text-white/30 transition group-hover:translate-x-1 group-hover:text-white"
                           />
                         </div>
-
-                        <div className="mt-3 flex justify-between text-xs text-white/40">
-                          <span>
-                            {investment.elapsedDays} days elapsed
-                          </span>
-
-                          <span>
-                            {investment.remainingDays} days remaining
-                          </span>
-                        </div>
                       </div>
-
-                      {/* Dates */}
-                      <div className="mt-6 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-2">
-                        <div className="flex items-center gap-3">
-                          <CalendarDays size={18} className="text-white/40" />
-
-                          <div>
-                            <p className="text-xs text-white/40">
-                              Start Date
-                            </p>
-
-                            <p className="mt-1 text-sm font-medium">
-                              {formatDate(investment.startDate)}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3">
-                          <Clock3 size={18} className="text-white/40" />
-
-                          <div>
-                            <p className="text-xs text-white/40">
-                              Maturity Date
-                            </p>
-
-                            <p className="mt-1 text-sm font-medium">
-                              {formatDate(investment.maturityDate)}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {isMatured && (
-                        <div className="mt-5 flex items-center gap-2 rounded-lg bg-blue-500/10 p-3 text-sm text-blue-300">
-                          <CircleCheck size={17} />
-                          This investment has reached maturity.
-                        </div>
-                      )}
-
-                      {isCancelled && (
-                        <div className="mt-5 flex items-center gap-2 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">
-                          <CircleAlert size={17} />
-                          This investment has been cancelled.
-                        </div>
-                      )}
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -381,10 +238,10 @@ const Investments = () => {
                 </h4>
 
                 <p className="mt-1 text-sm leading-6 text-white/45">
-                  ROI is credited to your available wallet balance according
-                  to the applicable investment terms. Your original principal
-                  remains invested until maturity, when it becomes available
-                  according to the plan conditions.
+                  Your ROI accumulates throughout your investment period.
+                  Accumulated ROI is credited to your wallet at maturity,
+                  together with the return of your original cryptocurrency
+                  principal.
                 </p>
               </div>
             </div>
@@ -394,5 +251,34 @@ const Investments = () => {
     </div>
   );
 };
+
+type SummaryCardProps = {
+  label: string;
+  value: string;
+  description: string;
+  icon: React.ReactNode;
+  valueClass?: string;
+};
+
+const SummaryCard = ({
+  label,
+  value,
+  description,
+  icon,
+  valueClass = "",
+}: SummaryCardProps) => (
+  <div className="rounded-xl border border-white/10 bg-[#1B1F27] p-5">
+    <div className="flex items-center justify-between">
+      <p className="text-sm text-white/45">{label}</p>
+      <span className="text-white/40">{icon}</span>
+    </div>
+
+    <h3 className={`mt-4 text-2xl font-semibold ${valueClass}`}>
+      {value}
+    </h3>
+
+    <p className="mt-2 text-xs text-white/35">{description}</p>
+  </div>
+);
 
 export default Investments;

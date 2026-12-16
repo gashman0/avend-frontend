@@ -7,6 +7,8 @@ import {
   wallet,
   investmentPlans,
   userInvestments,
+  userInvestmentDetails,
+  userInvestmentROIHistory,
   userTransactions,
   depositWallets,
   submitDeposit,
@@ -23,6 +25,8 @@ import type {
   GetWalletResponse,
   GetInvestmentPlansResponse,
   GetUserInvestmentsResponse,
+  GetUserInvestmentDetailsResponse,
+  GetUserInvestmentROIHistoryResponse,
   GetUserTransactionsResponse,
   GetDepositWalletsResponse,
   SubmitDepositPayload,
@@ -84,6 +88,41 @@ export const useGetUserInvestments = () => {
     queryFn: userInvestments,
     retry: false,
     staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+  });
+};
+
+export const useGetUserInvestmentDetails = (
+  investmentId: string
+) => {
+  return useQuery<GetUserInvestmentDetailsResponse>({
+    queryKey: [
+      queryKeys.users.getUserInvestmentDetails(investmentId),
+    ],
+    queryFn: () => userInvestmentDetails(investmentId),
+    enabled: Boolean(investmentId),
+    retry: false,
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+  });
+};
+
+export const useGetUserInvestmentROIHistory = (
+  investmentId: string,
+  page = 1,
+  limit = 10
+) => {
+  return useQuery<GetUserInvestmentROIHistoryResponse>({
+    queryKey: queryKeys.users.getUserInvestmentROIHistory(
+      investmentId,
+      page,
+      limit
+    ),
+    queryFn: () =>
+      userInvestmentROIHistory(investmentId, page, limit),
+    enabled: Boolean(investmentId),
+    retry: false,
+    staleTime: 1000 * 60,
     refetchOnWindowFocus: false,
   });
 };
