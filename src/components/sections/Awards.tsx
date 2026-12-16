@@ -1,15 +1,13 @@
+
 import type { ReactNode } from "react";
 
 /* -------------------------------------------------------------------------- */
-/*  Types                                                                     */
+/* Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
 export interface Award {
-  /** Publisher name, used for the accessible label of the logo */
   publisher: string;
-  /** Logo element. Swap in your official SVG/<img> for production. */
   logo: ReactNode;
-  /** One line per award */
   awards: string[];
 }
 
@@ -22,83 +20,101 @@ export interface AwardsProps {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Placeholder wordmarks (replace with the official logo files)              */
+/* Feature icons                                                              */
 /* -------------------------------------------------------------------------- */
 
-const LOGO_COLOR = "text-[#adaeb0]";
+const ICON_CLASS = "h-9 w-9 text-[#3B82F6]";
 
-function BrokerChooserLogo() {
+function TransparencyIcon() {
   return (
-    <span className={`${LOGO_COLOR} text-[28px] font-extrabold uppercase tracking-tight sm:text-[32px] lg:text-[34px]`}>
-      BrokerChooser
-    </span>
-  );
-}
-
-function StockBrokersLogo() {
-  return (
-    <span className={`${LOGO_COLOR} inline-flex items-center gap-2`}>
-      <svg viewBox="0 0 24 32" aria-hidden="true" className="h-8 w-6 shrink-0" fill="currentColor">
-        <path d="M12 0 24 13H0L12 0Z" />
-        <path d="M0 19h24L12 32 0 19Z" opacity="0.85" />
-      </svg>
-      <span className="text-[30px] font-light leading-none tracking-tight sm:text-[36px] lg:text-[40px]">
-        StockBrokers<span className="text-[0.7em]">.com</span>
-      </span>
-    </span>
-  );
-}
-
-function InvestopediaLogo() {
-  return (
-    <span className={`${LOGO_COLOR} inline-flex items-center gap-1.5`}>
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="h-8 w-8 shrink-0" fill="currentColor">
-        <circle cx="16" cy="16" r="16" />
-        <path d="M9 14c0-3 2.5-5 6-5h2v3h-2c-1.800 0-3 .9-3 2v1h5v3h-5v3H9v-7Z" fill="#15181e" />
-      </svg>
-      <span className="text-[30px] font-light leading-none tracking-tight sm:text-[36px] lg:text-[38px]">
-        Investopedia
-      </span>
-    </span>
-  );
-}
-
-function KiplingerLogo() {
-  return (
-    <span
-      className={`${LOGO_COLOR} inline-block scale-x-[0.82] text-[40px] font-black leading-none tracking-tighter sm:text-[46px] lg:text-[50px]`}
-      style={{ fontFamily: "'Oswald','Arial Narrow',Impact,sans-serif" }}
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className={ICON_CLASS}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      Kiplinger
-    </span>
+      <path d="M4 20s6-11 16-11 16 11 16 11-6 11-16 11S4 20 4 20Z" />
+      <circle cx="20" cy="20" r="5" />
+      <circle cx="20" cy="20" r="1.5" fill="currentColor" />
+    </svg>
   );
 }
+
+function StrategyIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className={ICON_CLASS}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 33V7M5 33h30" />
+      <path d="m10 26 8-9 6 5 11-13" />
+      <path d="M27 9h8v8" />
+    </svg>
+  );
+}
+
+function ExperienceIcon() {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className={ICON_CLASS}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="5" y="8" width="30" height="24" rx="3" />
+      <path d="M5 15h30M12 23h8M12 27h13" />
+      <circle cx="29" cy="23" r="2" />
+    </svg>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Default content                                                            */
+/* -------------------------------------------------------------------------- */
 
 const DEFAULT_ITEMS: Award[] = [
   {
-    publisher: "BrokerChooser",
-    logo: <BrokerChooserLogo />,
-    awards: ["Best Online Broker", "Best Broker for Margin Trading"],
+    publisher: "Transparency",
+    logo: <TransparencyIcon />,
+    awards: [
+      "Clear information",
+      "A more informed investment journey",
+    ],
   },
   {
-    publisher: "StockBrokers.com",
-    logo: <StockBrokersLogo />,
-    awards: ["#1 Professional Trading", "#1 International Trading"],
+    publisher: "Investment Approach",
+    logo: <StrategyIcon />,
+    awards: [
+      "Explore investment opportunities",
+      "Make informed financial decisions",
+    ],
   },
   {
-    publisher: "Investopedia",
-    logo: <InvestopediaLogo />,
-    awards: ["Best for Advanced Traders", "Best for International Trading"],
-  },
-  {
-    publisher: "Kiplinger",
-    logo: <KiplingerLogo />,
-    awards: ["#1 Overall Online Broker", "#1 in Investment Choices"],
+    publisher: "Client Experience",
+    logo: <ExperienceIcon />,
+    awards: [
+      "A straightforward experience",
+      "Designed around your financial goals",
+    ],
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Small pieces                                                              */
+/* Arrow                                                                      */
 /* -------------------------------------------------------------------------- */
 
 function ArrowRight() {
@@ -106,7 +122,7 @@ function ArrowRight() {
     <svg
       viewBox="0 0 12 12"
       aria-hidden="true"
-      className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+      className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.6"
@@ -119,17 +135,17 @@ function ArrowRight() {
 }
 
 const linkClass =
-  "group inline-flex items-center gap-2 rounded text-sm font-semibold text-white transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 /* -------------------------------------------------------------------------- */
-/*  Component                                                                 */
+/* Component                                                                  */
 /* -------------------------------------------------------------------------- */
 
 export default function Awards({
-  title = "Awarded by Industry Leaders. Year After Year.",
+  title = "A Better Way to Approach Your Financial Future.",
   items = DEFAULT_ITEMS,
-  viewAwardsHref = "#",
-  transferHref = "#",
+  viewAwardsHref = "#about",
+  transferHref = "#how-it-works",
   className = "",
 }: AwardsProps) {
   return (
@@ -137,48 +153,86 @@ export default function Awards({
       aria-labelledby="awards-heading"
       className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
     >
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-12 sm:px-8 sm:py-14 lg:py-16">
-        <h2
-          id="awards-heading"
-          className="text-balance text-center text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          {title}
-        </h2>
+      <div className="mx-auto w-full max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
 
-        {/* Logos + awards */}
-        <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-y-0">
-          {items.map((item) => (
-            <li key={item.publisher} className="flex flex-col items-center text-center">
-              <div
-                role="img"
-                aria-label={item.publisher}
-                className="flex h-14 items-center justify-center sm:h-16"
-              >
+        {/* Section heading */}
+
+        <div className="mx-auto max-w-[760px] text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3B82F6] sm:text-sm">
+            The AvendCrest Difference
+          </p>
+
+          <h2
+            id="awards-heading"
+            className="mt-5 text-balance text-[29px] font-semibold leading-[1.2] tracking-tight sm:text-4xl lg:text-[46px]"
+          >
+            {title}
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-[620px] text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+            Explore a more considered approach to investing, with an emphasis
+            on clarity, informed decisions and a better client experience.
+          </p>
+        </div>
+
+        {/* Feature cards */}
+
+        <ul className="mt-12 grid grid-cols-1 gap-5 sm:mt-16 md:grid-cols-3 lg:gap-7">
+          {items.map((item, index) => (
+            <li
+              key={item.publisher}
+              className="group relative flex min-h-[240px] flex-col items-start border border-white/[0.08] bg-gradient-to-b from-[#1c2635] to-[#191f2a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_15px_40px_rgba(0,0,0,0.2)] sm:min-h-[260px] sm:p-8"
+            >
+              {/* Top accent */}
+
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#3B82F6] via-[#D91222] to-transparent opacity-70" />
+
+              {/* Icon */}
+
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] transition-colors group-hover:bg-white/[0.08]">
                 {item.logo}
               </div>
-              <div className="mt-5 space-y-1 text-base leading-7 text-white sm:text-[17px]">
-                {item.awards.map((a) => (
-                  <p key={a}>{a}</p>
-                ))}
+
+              {/* Content */}
+
+              <div className="mt-7">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                  0{index + 1}
+                </p>
+
+                <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-[22px]">
+                  {item.publisher}
+                </h3>
+
+                <ul className="mt-3 space-y-2">
+                  {item.awards.map((description) => (
+                    <li
+                      key={description}
+                      className="text-sm leading-6 text-white/55"
+                    >
+                      {description}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}
         </ul>
 
-        {/* Links */}
-        <div className="mt-10 flex flex-col items-center gap-8 sm:mt-12">
+        {/* Bottom links */}
+
+        <div className="mt-12 flex flex-col items-center justify-center gap-6 sm:mt-14 sm:flex-row sm:gap-10">
           <a href={viewAwardsHref} className={linkClass}>
-            View Awards
+            Discover AvendCrest
             <ArrowRight />
           </a>
 
-          <p className="flex flex-col items-center gap-3 text-center text-sm font-semibold sm:flex-row sm:gap-4">
-            <span>Switch to IBKR with Ease.</span>
-            <a href={transferHref} className={linkClass}>
-              Learn How Transfers Work
-              <ArrowRight />
-            </a>
-          </p>
+          <span className="hidden h-5 w-px bg-white/15 sm:block" />
+
+          <a href={transferHref} className={linkClass}>
+            How It Works
+            <ArrowRight />
+          </a>
         </div>
       </div>
     </section>

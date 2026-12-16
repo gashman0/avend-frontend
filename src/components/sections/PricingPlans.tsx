@@ -1,85 +1,48 @@
-import type { ReactNode } from "react";
 
-export interface Plan {
-  audience: string;
+import { useGetInvestmentPlans } from "../../network/me/queries";
+
+export interface InvestmentPlan {
+  _id: string;
   name: string;
-  /** The coloured part of the plan name, e.g. "LITE" or "PRO" */
-  accentName: string;
-  accent: "blue" | "red";
-  features: ReactNode[];
+  description: string;
+  dailyRoi: number;
+  projectedRoi: number;
+  durationDays: number;
+  featured: boolean;
+  features: string[];
+  minInvestment: number;
+  maxInvestment: number;
+  status: string;
 }
 
 export interface PricingPlansProps {
   title?: string;
-  plans?: Plan[];
+  plans?: InvestmentPlan[];
   detailsHref?: string;
   className?: string;
 }
 
-const Sup = ({ children }: { children: string }) => (
-  <sup className="ml-0.5 align-super text-[0.6em] font-normal leading-none">{children}</sup>
-);
+interface InvestmentPlansResponse {
+  success: boolean;
+  count: number;
+  plans: InvestmentPlan[];
+}
 
-const DEFAULT_PLANS: Plan[] = [
-  {
-    audience: "Occasional Traders",
-    name: "IBKR",
-    accentName: "LITE",
-    accent: "blue",
-    features: [
-      <>
-        <strong className="text-[1.15em] font-semibold">$0</strong>
-        <Sup>3</Sup> <strong className="font-semibold">Commissions</strong> on US stocks and ETFs
-      </>,
-      <>
-        Margin as low as <strong className="font-semibold">USD 6.38%</strong>
-      </>,
-      <>
-        Interest up to <strong className="font-semibold">USD 2.38%</strong>
-      </>,
-    ],
-  },
-  {
-    audience: "Active Traders",
-    name: "IBKR",
-    accentName: "PRO",
-    accent: "red",
-    features: [
-      <>
-        <strong className="text-[1.15em] font-semibold">$0.005</strong>{" "}
-        <strong className="font-semibold">per share</strong>
-        <Sup>4</Sup> on US Stocks and ETFs
-      </>,
-      <>
-        Margin as low as <strong className="font-semibold">USD 4.38%</strong>
-      </>,
-      <>
-        Interest up to <strong className="font-semibold">USD 3.38%</strong>
-      </>,
-      <>Enhanced price execution</>,
-      <>
-        Extra protection on uninvested cash<Sup>5</Sup>
-      </>,
-    ],
-  },
-];
+const formatCurrency = (amount: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2,
+  }).format(amount);
 
-const ACCENT_TEXT = {
-  blue: "text-[#4d7ff0]",
-  red: "text-[#e63a3c]",
-} as const;
-
-const PILL_BG = {
-  blue: "bg-[#1f2a3c]",
-  red: "bg-[#262634]",
-} as const;
+const formatPercentage = (value: number) => `${value}%`;
 
 function Check() {
   return (
     <svg
       viewBox="0 0 16 16"
       aria-hidden="true"
-      className="mt-[5px] h-4 w-4 shrink-0 text-[#d91222]"
+      className="mt-1 h-4 w-4 shrink-0 text-[#D91222]"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -92,59 +55,218 @@ function Check() {
 }
 
 export default function PricingPlans({
-  title = "Pricing for Any Trading Style",
-  plans = DEFAULT_PLANS,
-  detailsHref = "#",
+  title = "Investment Plans",
+  plans: suppliedPlans,
+  detailsHref,
   className = "",
 }: PricingPlansProps) {
+  const { data, isLoading, isError, refetch } = useGetInvestmentPlans();
+
+  // Supports the response shape returned by the endpoint.
+  const response = data as InvestmentPlansResponse | undefined;
+
+  const plans = (suppliedPlans ?? response?.plans ?? []).filter(
+    (plan) => plan.status === "active"
+  );
+
   return (
     <section
       aria-labelledby="pricing-heading"
       className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
     >
-      <div className="mx-auto w-full max-w-[1400px] px-4 py-10 sm:px-8 sm:py-12">
-        <h2
-          id="pricing-heading"
-          className="text-balance text-center text-2xl font-semibold tracking-tight sm:text-[28px]"
-        >
-          {title}
-        </h2>
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-12 sm:px-8 sm:py-16 lg:px-12">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+            Find your plan
+          </p>
 
-        <div className="mt-8 bg-gradient-to-b from-[#1c2635] to-[#191f2a] px-5 py-12 sm:mt-10 sm:px-10 lg:px-16 lg:py-16">
-          <ul className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-10 lg:gap-16">
-            {plans.map((plan) => (
-              <li key={plan.accentName} className="flex flex-col items-center">
-                <span
-                  className={`rounded-full px-5 py-2 text-xs font-semibold sm:text-[13px] ${PILL_BG[plan.accent]}`}
-                >
-                  {plan.audience}
-                </span>
+          <h2
+            id="pricing-heading"
+            className="mt-3 text-balance text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl"
+          >
+            {title}
+          </h2>
 
-                <h3 className="mt-8 text-lg font-semibold tracking-wide sm:text-xl">
-                  {plan.name} <span className={ACCENT_TEXT[plan.accent]}>{plan.accentName}</span>
-                </h3>
+          <p className="mt-4 text-sm leading-7 text-[#ADAEB0] sm:text-base">
+            Explore our available investment plans and choose the option that
+            aligns with your investment goals.
+          </p>
+        </div>
 
-                <ul className="mt-6 w-full max-w-[420px] space-y-3.5 text-[15px] leading-6 sm:text-base">
-                  {plan.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <Check />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
+        {isLoading ? (
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((item) => (
+              <div
+                key={item}
+                className="animate-pulse rounded-xl border border-white/10 bg-gradient-to-b from-[#1c2635] to-[#191f2a] p-7"
+              >
+                <div className="h-5 w-1/2 rounded bg-white/10" />
+                <div className="mt-5 h-4 w-full rounded bg-white/10" />
+                <div className="mt-3 h-4 w-3/4 rounded bg-white/10" />
+                <div className="mt-8 h-10 w-full rounded bg-white/10" />
+                <div className="mt-8 h-4 w-2/3 rounded bg-white/10" />
+                <div className="mt-4 h-4 w-full rounded bg-white/10" />
+              </div>
             ))}
-          </ul>
+          </div>
+        ) : isError ? (
+          <div className="mt-12 rounded-xl border border-red-500/20 bg-[#191f2a] px-6 py-12 text-center">
+            <p className="text-base font-medium text-white">
+              Unable to load investment plans
+            </p>
 
-          <div className="mt-12 text-center">
+            <p className="mt-2 text-sm text-[#ADAEB0]">
+              Something went wrong while retrieving the available plans.
+              Please try again.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => refetch()}
+              className="mt-6 rounded-md bg-[#D91222] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#b90f1d]"
+            >
+              Try Again
+            </button>
+          </div>
+        ) : plans.length === 0 ? (
+          <div className="mt-12 rounded-xl border border-white/10 bg-[#191f2a] px-6 py-12 text-center">
+            <p className="text-base font-medium text-white">
+              No investment plans available
+            </p>
+
+            <p className="mt-2 text-sm text-[#ADAEB0]">
+              There are currently no active investment plans. Please check
+              back later.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-8">
+            {plans.map((plan) => (
+              <article
+                key={plan._id}
+                className={`relative flex flex-col rounded-xl border bg-gradient-to-b from-[#1c2635] to-[#191f2a] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-7 ${
+                  plan.featured
+                    ? "border-[#D91222]/70 shadow-[0_0_30px_rgba(217,18,34,0.10)]"
+                    : "border-white/10"
+                }`}
+              >
+                {plan.featured && (
+                  <span className="absolute -top-3 left-6 rounded-full bg-[#D91222] px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    Featured
+                  </span>
+                )}
+
+                <div>
+                  <h3 className="text-xl font-semibold text-white sm:text-2xl">
+                    {plan.name}
+                  </h3>
+
+                  <p className="mt-3 min-h-[48px] text-sm leading-6 text-[#ADAEB0]">
+                    {plan.description}
+                  </p>
+                </div>
+
+                <div className="mt-7 grid grid-cols-2 gap-3">
+                  <div className="rounded-lg bg-[#0f1115]/60 p-4">
+                    <p className="text-xs text-[#ADAEB0]">Daily ROI</p>
+                    <p className="mt-2 text-xl font-bold text-white">
+                      {formatPercentage(plan.dailyRoi)}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg bg-[#0f1115]/60 p-4">
+                    <p className="text-xs text-[#ADAEB0]">Projected ROI</p>
+                    <p className="mt-2 text-xl font-bold text-[#D91222]">
+                      {formatPercentage(plan.projectedRoi)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-5 space-y-3 border-b border-white/10 pb-6">
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-[#ADAEB0]">Duration</span>
+                    <span className="font-medium text-white">
+                      {plan.durationDays}{" "}
+                      {plan.durationDays === 1 ? "day" : "days"}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-[#ADAEB0]">Minimum</span>
+                    <span className="font-medium text-white">
+                      {formatCurrency(plan.minInvestment)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-[#ADAEB0]">Maximum</span>
+                    <span className="font-medium text-white">
+                      {formatCurrency(plan.maxInvestment)}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex-1">
+                  <h4 className="text-sm font-semibold text-white">
+                    Plan features
+                  </h4>
+
+                  <ul className="mt-4 space-y-3">
+                    {plan.features.map((feature, index) => (
+                      <li
+                        key={`${plan._id}-${index}`}
+                        className="flex items-start gap-3 text-sm leading-6 text-[#ADAEB0]"
+                      >
+                        <Check />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href={`/register?plan=${encodeURIComponent(plan._id)}`}
+                  className={`mt-8 flex w-full items-center justify-center rounded-md px-5 py-3.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                    plan.featured
+                      ? "bg-[#D91222] text-white hover:bg-[#b90f1d]"
+                      : "border border-white/20 bg-white/5 text-white hover:bg-white/10"
+                  }`}
+                >
+                  Continue
+                </a>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
+          <p className="text-sm text-[#ADAEB0]">
+            Already have an account?
+            {" "}
+            <a
+              href="/login"
+              className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-[#D91222]"
+            >
+              Log in
+            </a>
+          </p>
+
+          {detailsHref && (
             <a
               href={detailsHref}
-              className="rounded text-sm font-semibold text-white transition-colors hover:text-white/75 hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="text-sm font-medium text-[#ADAEB0] transition-colors hover:text-white hover:underline hover:underline-offset-4"
             >
-              See Pricing Details
+              See more details
             </a>
-          </div>
+          )}
         </div>
+
+        <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-[#777b83]">
+          Projected returns are estimates and are not guaranteed. Investment
+          involves risk, and actual results may differ from projections.
+          Review the applicable plan terms and risk disclosures before
+          investing.
+        </p>
       </div>
     </section>
   );

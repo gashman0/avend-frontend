@@ -1,9 +1,10 @@
+
+import React from "react";
+
 export interface RateCard {
-  /** Small line above the figure, e.g. "Earn interest up to" */
   intro: string;
   currency?: string;
   rate: string;
-  /** Lines under the figure. Each string renders on its own line. */
   description: string[];
   linkLabel: string;
   href: string;
@@ -15,89 +16,146 @@ export interface RateCardsProps {
   className?: string;
 }
 
-const DEFAULT_CARDS: RateCard[] = [
+const defaultCards: RateCard[] = [
   {
-    intro: "Earn interest up to",
-    currency: "USD",
-    rate: "3.38%",
-    description: ["on uninvested cash.", "Automatically."],
-    linkLabel: "Compare Interest Rates",
-    href: "#",
+    intro: "Investment opportunities",
+    rate: "",
+    description: [
+      "Explore investment options designed around different financial goals.",
+      "Review the available plans and their terms before getting started.",
+    ],
+    linkLabel: "Explore opportunities",
+    href: "/investment-plans",
   },
   {
-    intro: "Borrow for as low as",
-    currency: "USD",
-    rate: "4.38%",
-    description: ["Among the lowest", "margin rates globally."],
-    linkLabel: "Compare Margin Rates",
-    href: "#",
+    intro: "Portfolio management",
+    rate: "",
+    description: [
+      "Keep your investment activity and portfolio information organised.",
+      "Access your dashboard to follow your account activity.",
+    ],
+    linkLabel: "View your portfolio",
+    href: "/dashboard",
+  },
+  {
+    intro: "Digital assets",
+    rate: "",
+    description: [
+      "Explore supported digital asset options and available features.",
+      "Review applicable terms, fees, and risks before participating.",
+    ],
+    linkLabel: "Explore digital assets",
+    href: "/digital-assets",
   },
 ];
 
-// Card surfaces sampled from the reference: the first is a blue-tinted
-// gradient, the second is a flatter, darker surface.
-const CARD_SURFACES = [
-  "bg-gradient-to-b from-[#1c2534] to-[#191f2a]",
-  "bg-gradient-to-b from-[#191f29] to-[#171c24]",
-];
-
-export default function RateCards({
-  title = "Your Money Works Harder Here",
-  cards = DEFAULT_CARDS,
+const RateCards: React.FC<RateCardsProps> = ({
+  title = "Explore your investment possibilities",
+  cards = defaultCards,
   className = "",
-}: RateCardsProps) {
+}) => {
   return (
     <section
-      aria-labelledby="rates-heading"
-      className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
+      className={`relative overflow-hidden bg-[#15181e] px-5 py-20 sm:px-8 lg:px-12 lg:py-28 ${className}`}
     >
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
-        <h2
-          id="rates-heading"
-          className="text-balance text-center text-[28px] font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
-        >
-          {title}
-        </h2>
+      {/* Background accents */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#D91222]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#3B82F6]/10 blur-[120px]" />
 
-        <ul className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 lg:gap-8">
-          {cards.map((card, i) => (
-            <li
-              key={card.intro}
-              className={`flex min-h-[300px] flex-col items-center justify-center px-6 py-12 text-center sm:min-h-[340px] lg:min-h-[326px] ${
-                CARD_SURFACES[i % CARD_SURFACES.length]
-              }`}
+      <div className="relative mx-auto max-w-7xl">
+        <div className="mb-12 max-w-3xl sm:mb-16">
+          <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D91222]">
+            <span className="h-px w-7 bg-[#D91222]" />
+            AvendCrest
+          </span>
+
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {title}
+          </h2>
+
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#ADAEB0] sm:text-base">
+            Discover the tools and opportunities available through
+            AvendCrest. Review the details of each offering to find what
+            aligns with your goals.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {cards.map((card, index) => (
+            <article
+              key={`${card.intro}-${index}`}
+              className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#1c2635] via-[#191f2a] to-[#11151c] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-2xl hover:shadow-black/30 sm:p-8"
             >
-              <p className="text-xl font-light sm:text-2xl">{card.intro}</p>
+              {/* Card glow */}
+              <div
+                className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-[80px] ${
+                  index === 1 ? "bg-[#3B82F6]/10" : "bg-[#D91222]/10"
+                }`}
+              />
 
-              <p className="mt-2 flex items-baseline justify-center gap-2 sm:gap-3" aria-label={`${card.currency ?? ""} ${card.rate}`.trim()}>
-                {card.currency && (
-                  <span aria-hidden="true" className="text-xl font-medium uppercase sm:text-2xl">
-                    {card.currency}
+              <div className="relative flex flex-1 flex-col">
+                <div className="mb-8 flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#ADAEB0]">
+                    {card.intro}
                   </span>
+
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-sm text-white/70 transition group-hover:border-[#D91222]/50 group-hover:text-[#D91222]">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                {card.rate && (
+                  <div className="mb-6">
+                    {card.currency && (
+                      <span className="mr-1 text-lg text-[#ADAEB0]">
+                        {card.currency}
+                      </span>
+                    )}
+
+                    <span className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                      {card.rate}
+                    </span>
+                  </div>
                 )}
-                <span aria-hidden="true" className="text-[56px] font-semibold leading-none tracking-tight sm:text-[68px] lg:text-[72px]">
-                  {card.rate}
-                </span>
-              </p>
 
-              <p className="mt-4 text-sm leading-[1.5] sm:text-base">
-                {card.description.map((line, j) => (
-                  <span key={j} className="block">
-                    {line}
-                  </span>
-                ))}
-              </p>
+                <div className="mb-8 space-y-4">
+                  {card.description.map((item, itemIndex) => (
+                    <div
+                      key={itemIndex}
+                      className="flex items-start gap-3"
+                    >
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D91222]" />
+                      <p className="text-sm leading-6 text-[#ADAEB0]">
+                        {item}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
-              <a
-                href={card.href}
-                className="mt-8 rounded text-xs font-semibold text-white transition-colors hover:text-white/75 hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
-              >
-                {card.linkLabel}
-              </a>
-            </li>
+                <div className="mt-auto border-t border-white/[0.08] pt-6">
+                  <a
+                    href={card.href}
+                    className="inline-flex items-center gap-3 text-sm font-semibold text-white transition-colors hover:text-[#D91222]"
+                  >
+                    {card.linkLabel}
+                    <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
+
+        <p className="mt-8 text-xs leading-6 text-[#777d87]">
+          Investment products and services may involve risk. Review the
+          relevant product information, fees, and terms before making
+          investment decisions.
+        </p>
       </div>
     </section>
   );
-}
+};
+
+export default RateCards;
