@@ -260,7 +260,7 @@ const [amount, setAmount] = useState(() => {
     if (!canContinue || !plan || !selectedAsset) return;
 
     navigate(
-      `/dashboard/investments/review?plan=${encodeURIComponent(plan._id)}`
+      `/dashboard/plans/review?plan=${encodeURIComponent(plan._id)}`
     );
   };
 
@@ -360,7 +360,7 @@ const [amount, setAmount] = useState(() => {
           type="button"
           onClick={() =>
             navigate(
-              `/dashboard/investments/details?plan=${encodeURIComponent(plan._id)}`
+              `/dashboard/plans/details?plan=${encodeURIComponent(plan._id)}`
             )
           }
           className="mb-5 flex items-center gap-2 text-sm text-white/45 transition hover:text-white"
