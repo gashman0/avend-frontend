@@ -41,7 +41,7 @@ const InvestmentPlanDetails = () => {
     if (!plan) return;
 
     navigate(
-      `/dashboard/investments/amount?plan=${encodeURIComponent(plan._id)}`
+      `/dashboard/plans/amount?plan=${encodeURIComponent(plan._id)}`
     );
   };
 

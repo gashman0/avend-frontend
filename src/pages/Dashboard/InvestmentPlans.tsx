@@ -32,7 +32,7 @@ const InvestmentPlans = () => {
 
   const handleInvest = (planId: string) => {
     navigate(
-      `/dashboard/investments/details?plan=${encodeURIComponent(planId)}`
+      `/dashboard/plans/details?plan=${encodeURIComponent(planId)}`
     );
   };
 
