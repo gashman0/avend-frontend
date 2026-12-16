@@ -16,11 +16,11 @@ export interface ProductsProps {
 
 const DEFAULT_PRODUCTS: ProductLink[] = [
   { label: "Investment Plans", href: "#investment-plans" },
-  { label: "Portfolio Management", href: "#portfolio" },
-  { label: "Digital Assets", href: "#digital-assets" },
-  { label: "Wealth Planning", href: "#wealth-planning" },
-  { label: "Financial Insights", href: "#insights" },
-  { label: "Investment Education", href: "#education" },
+  { label: "Portfolio Management", href: "/portfolio" },
+  // { label: "Digital Assets", href: "#digital-assets" },
+  // { label: "Wealth Planning", href: "#wealth-planning" },
+  { label: "Financial Insights", href: "/insights" },
+  { label: "Risk Disclosure", href: "/risk-disclosure" },
 ];
 
 function GlobeSearchIcon({ className = "" }: { className?: string }) {

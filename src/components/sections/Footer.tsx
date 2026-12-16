@@ -23,17 +23,17 @@ const defaultGroups: FooterGroup[] = [
   {
     title: "Explore",
     links: [
-      { label: "Investment Plans", href: "/investment-plans" },
+      { label: "Investment Plans", href: "/#investment-plans" },
       { label: "Portfolio Management", href: "/portfolio" },
-      { label: "Digital Assets", href: "/digital-assets" },
+      // { label: "Digital Assets", href: "/digital-assets" },
       { label: "Financial Insights", href: "/insights" },
     ],
   },
   {
     title: "Platform",
     links: [
-      { label: "Dashboard", href: "/dashboard" },
-      { label: "Get Started", href: "/register" },
+      // { label: "Dashboard", href: "/dashboard" },
+      { label: "Get Started", href: "/signup" },
       { label: "Sign In", href: "/login" },
     ],
   },

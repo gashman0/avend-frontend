@@ -32,39 +32,39 @@ const DEFAULT_ITEMS: NavItem[] = [
   {
     label: "Why AvendCrest",
     children: [
-      { label: "Overview", href: "#overview" },
-      { label: "Our Advantage", href: "#advantages" },
-      { label: "Security", href: "#security" },
+      { label: "Overview", href: "/why-avendcrest" },
+      { label: "Our Advantage", href: "/advantages" },
+      { label: "Security", href: "/security" },
     ],
   },
   {
     label: "Invest",
     children: [
       { label: "Investment Plans", href: "#investment-plans" },
-      { label: "How It Works", href: "#how-it-works" },
-      { label: "Markets", href: "#markets" },
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Markets", href: "/markets" },
     ],
   },
-  {
-    label: "Products",
-    children: [
-      { label: "Investment Opportunities", href: "#products" },
-      { label: "Portfolio Management", href: "#portfolio" },
-    ],
-  },
+  // {
+  //   label: "Products",
+  //   children: [
+  //     { label: "Investment Opportunities", href: "#products" },
+  //     { label: "Portfolio Management", href: "#portfolio" },
+  //   ],
+  // },
   {
     label: "Resources",
     children: [
-      { label: "Help Center", href: "#help" },
-      { label: "FAQs", href: "#faqs" },
-      { label: "Contact Us", href: "#contact" },
+      // { label: "Help Center", href: "#help" },
+      { label: "FAQs", href: "/faqs" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
     label: "About Us",
     children: [
-      { label: "Our Company", href: "#about" },
-      { label: "Our Mission", href: "#mission" },
+      { label: "Our Company", href: "/about" },
+      // { label: "Our Mission", href: "#mission" },
     ],
   },
 ];

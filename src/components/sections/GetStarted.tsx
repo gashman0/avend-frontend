@@ -68,7 +68,7 @@ const GetStarted: React.FC<GetStartedProps> = ({
             </button>
           ) : (
             <a
-              href="/register"
+              href="/signup"
               className="inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-md bg-[#D91222] px-9 py-4 text-sm font-semibold text-white shadow-lg shadow-[#D91222]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#b80f1d] hover:shadow-[#D91222]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
             >
               {buttonText}

@@ -90,12 +90,12 @@ export default function Hero({
         </div>
 
         {/* Disclosure */}
-        <a
+        {/* <a
           href={disclosureHref}
           className="mt-9 text-xs text-white/45 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white/80 sm:mt-11"
         >
           Important Information & Disclosures
-        </a>
+        </a> */}
 
       </div>
     </section>

@@ -1,4 +1,4 @@
-import React from "react";
+
 import { useNavigate, Navigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { useMe } from "../network/me/queries";
@@ -10,62 +10,79 @@ import Awards from "../components/sections/Awards";
 import Products from "../components/sections/Products";
 import RateCards from "../components/sections/RateCards";
 import PricingPlans from "../components/sections/PricingPlans";
-import Platforms from "../components/sections/Platforms";
 import AiIntegration from "../components/sections/AiIntegration";
 import FinancialStrength from "../components/sections/FinancialStrength";
 import GetStarted from "../components/sections/GetStarted";
 import Disclosures from "../components/sections/Disclosures";
 import LegalNotice from "../components/sections/LegalNotice";
 import Footer from "../components/sections/Footer";
+import ScrollToHash from "../components/config/ScrollToHash";
 
 const Home = () => {
   const navigate = useNavigate();
-  const { data: me, isPending, isError } = useMe();
-
-  // Wait until authentication has been checked.
-  if (isPending) {
-    return (
-      <div className="flex min-h-[100vh] items-center justify-center text-white/60 bg-[#15181E]">
-        
-        
-        
-                <Loader2 size={60} className="animate
-                -spin text-[#E1161F]" />
-        {/* <span className="ml-3 text-sm">Loading deposits...</span> */}
-      </div>
-    );
-  }
+  const { data: me, isPending } = useMe();
 
   // Redirect authenticated users to the dashboard.
-  if (!isError && me) {
+  if (me) {
     return <Navigate to="/dashboard" replace />;
   }
 
-  // Unauthenticated users can see the homepage.
   return (
-    <div className="bg-[#15181E] min-h-screen">
+    <div className="min-h-screen bg-[#15181E]">
+      <ScrollToHash />
+
       <NavBar
         onLogin={() => navigate("/login")}
         onOpenAccount={() => navigate("/signup")}
       />
+
+      {/* Non-blocking authentication status */}
+      {isPending && (
+        <div
+          role="status"
+          className="flex items-center justify-center gap-3 border-b border-white/5 bg-[#191f2a] px-4 py-3"
+        >
+          <Loader2 className="h-4 w-4 animate-spin text-[#D91222]" />
+
+          <span className="text-sm text-[#ADAEB0]">
+            Checking your account session...
+          </span>
+        </div>
+      )}
+
       <Hero />
+
       <HeroBackdrop>
         <img
-          src="hero-ibkr-home-xl.png"
+          src="/hero-ibkr-home-xl.png"
           alt=""
-          className="w-full max-w-[1000px] h-auto"
+          className="h-auto w-full max-w-[1000px]"
         />
       </HeroBackdrop>
+
       <Awards />
-      <Products backgroundSrc="bg-global-markets-xl.jpg" exploreHref="" />
+
+      <Products
+        backgroundSrc="bg-global-markets-xl.jpg"
+        exploreHref=""
+      />
+
       <RateCards />
+
       <PricingPlans />
-      <Platforms imageSrc="professional-trading-tools-xl.png" />
+
+      {/* <Platforms imageSrc="professional-trading-tools-xl.png" /> */}
+
       <AiIntegration />
+
       <FinancialStrength />
+
       <GetStarted backgroundSrc="bg-page-cta-xl.jpg" />
+
       <Disclosures />
+
       <LegalNotice />
+
       <Footer />
     </div>
   );

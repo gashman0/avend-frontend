@@ -300,11 +300,12 @@ export default function Signup() {
         <div className="w-full max-w-[480px]">
           {/* Mobile logo */}
 
-          <div className="mb-12 flex lg:hidden">
+          <div className="flex lg:hidden">
             <Link to="/" className="flex items-center gap-3 text-[#15181e]">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d91222] text-xl font-black text-white">
-                A
-              </div>
+              {/* <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d91222] text-xl font-black text-white">
+                
+              </div> */}
+              <img src="/Avend Creast 8.svg" alt="AvendCrest Logo" className="w-10 h-10"/>
 
               <span className="text-lg font-extrabold tracking-[0.15em]">
                 AVENDCREST

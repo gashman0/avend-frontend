@@ -1,4 +1,3 @@
-
 import { useGetInvestmentPlans } from "../../network/me/queries";
 
 export interface InvestmentPlan {
@@ -66,11 +65,12 @@ export default function PricingPlans({
   const response = data as InvestmentPlansResponse | undefined;
 
   const plans = (suppliedPlans ?? response?.plans ?? []).filter(
-    (plan) => plan.status === "active"
+    (plan) => plan.status === "active",
   );
 
   return (
     <section
+      id="investment-plans"
       aria-labelledby="pricing-heading"
       className={`w-full bg-[#15181e] font-sans text-white antialiased ${className}`}
     >
@@ -116,8 +116,8 @@ export default function PricingPlans({
             </p>
 
             <p className="mt-2 text-sm text-[#ADAEB0]">
-              Something went wrong while retrieving the available plans.
-              Please try again.
+              Something went wrong while retrieving the available plans. Please
+              try again.
             </p>
 
             <button
@@ -135,8 +135,8 @@ export default function PricingPlans({
             </p>
 
             <p className="mt-2 text-sm text-[#ADAEB0]">
-              There are currently no active investment plans. Please check
-              back later.
+              There are currently no active investment plans. Please check back
+              later.
             </p>
           </div>
         ) : (
@@ -241,8 +241,7 @@ export default function PricingPlans({
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
           <p className="text-sm text-[#ADAEB0]">
-            Already have an account?
-            {" "}
+            Already have an account?{" "}
             <a
               href="/login"
               className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-[#D91222]"
@@ -263,9 +262,8 @@ export default function PricingPlans({
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-[#777b83]">
           Projected returns are estimates and are not guaranteed. Investment
-          involves risk, and actual results may differ from projections.
-          Review the applicable plan terms and risk disclosures before
-          investing.
+          involves risk, and actual results may differ from projections. Review
+          the applicable plan terms and risk disclosures before investing.
         </p>
       </div>
     </section>

@@ -5,6 +5,7 @@ import { Outlet, Navigate } from "react-router-dom";
 import { useMe } from "./network/me/queries";
 import Sidebar from "./components/dashboard/Sidebar";
 import DashboardHeader from "./components/dashboard/DashboardHeader";
+import Loader from "./components/Ui/Loader";
 
 const LoggedInLayout = () => {
   const { data: me, isPending, isError } = useMe();
