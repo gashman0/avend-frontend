@@ -1,5 +1,5 @@
 
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,7 +13,7 @@ import {
   Wallet,
 } from "lucide-react";
 
-import { useLocation, useNavigate } from "react-router-dom";
+import {useSearchParams, useNavigate } from "react-router-dom";
 
 import {
   useGetInvestmentPlans,
@@ -47,17 +47,41 @@ const formatDate = (date: Date) =>
   });
 
 const InvestmentReview = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+const navigate = useNavigate();
+const [searchParams] = useSearchParams();
 
-  const selectedPlanId = location.state?.selectedPlan;
-  const amount = Number(location.state?.amount);
+const selectedPlanId = searchParams.get("plan");
 
-  const selectedAsset = SUPPORTED_ASSETS.includes(
-    location.state?.asset
-  )
-    ? (location.state.asset as Asset)
-    : undefined;
+const [draft] = useState(() => {
+  if (!selectedPlanId) return null;
+
+  try {
+    const savedDraft = sessionStorage.getItem("investmentDraft");
+
+    if (!savedDraft) return null;
+
+    const parsedDraft = JSON.parse(savedDraft);
+
+    const isSupportedAsset = SUPPORTED_ASSETS.includes(
+      parsedDraft.asset
+    );
+
+    if (
+      parsedDraft.planId !== selectedPlanId ||
+      !isSupportedAsset
+    ) {
+      return null;
+    }
+
+    return parsedDraft;
+  } catch {
+    return null;
+  }
+});
+
+const amount = Number(draft?.amount);
+
+const selectedAsset = draft?.asset as Asset | undefined;
 
   const {
     data: plansData,
@@ -81,6 +105,12 @@ const InvestmentReview = () => {
     error: mutationError,
     data: investmentResponse,
   } = useCreateInvestment();
+
+  useEffect(() => {
+    if (isSuccess && investmentResponse?.investment) {
+      sessionStorage.removeItem("investmentDraft");
+    }
+  }, [isSuccess, investmentResponse]);
 
   const plan = plansData?.plans?.find(
     (item) => item._id === selectedPlanId
@@ -179,13 +209,9 @@ const InvestmentReview = () => {
 
   // Return to amount page while preserving selections
   const handleBack = () => {
-    navigate("/dashboard/investments/amount", {
-      state: {
-        selectedPlan: selectedPlanId,
-        selectedAsset,
-        amount,
-      },
-    });
+    navigate(
+      `/dashboard/investments/amount?plan=${encodeURIComponent(selectedPlanId!)}`
+    );
   };
 
   // Missing investment information

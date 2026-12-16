@@ -6,42 +6,36 @@ import { AxiosError } from "axios";
 import queryKeys from "../query-keys";
 
 export const useSignup = () => {
-  const navigate = useNavigate();
-
   return useMutation<
     unknown,
-    AxiosError<{message: string}>,
+    AxiosError<{ message: string }>,
     signupPayload
   >({
     mutationFn: (payload: signupPayload) => signup(payload),
     onSuccess: () => {
-        console.log("Signup was successful");
-        navigate('/login');
+      console.log("Signup was successful");
     },
     onError: () => {
-        console.log("There was error");
+      console.log("There was an error");
     },
   });
 };
 
 export const useLogin = () => {
-    const navigate = useNavigate();
-    const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-    return useMutation<
-        unknown,
-        AxiosError<{message: string}>,
-        loginPayload
-    >({
-        mutationFn: (payload: loginPayload) => login(payload),
-        onSuccess: async () => {
-            await queryClient.refetchQueries({
-                queryKey: [queryKeys.users.getMe],
-            });
-
-            navigate('/dashboard');
-        },
-    });
+  return useMutation<
+    unknown,
+    AxiosError<{ message: string }>,
+    loginPayload
+  >({
+    mutationFn: (payload: loginPayload) => login(payload),
+    onSuccess: async () => {
+      await queryClient.refetchQueries({
+        queryKey: [queryKeys.users.getMe],
+      });
+    },
+  });
 };
 
 export const useLogout = () => {

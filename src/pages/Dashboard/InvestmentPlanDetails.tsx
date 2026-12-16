@@ -10,7 +10,7 @@ import {
   CircleAlert,
 } from "lucide-react";
 
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useGetInvestmentPlans } from "../../network/me/queries";
 
 const formatCurrency = (amount: number) =>
@@ -23,9 +23,8 @@ const formatCurrency = (amount: number) =>
 
 const InvestmentPlanDetails = () => {
   const navigate = useNavigate();
-  const location = useLocation();
-
-  const selectedPlanId = location.state?.selectedPlan;
+  const [searchParams] = useSearchParams();
+  const selectedPlanId = searchParams.get("plan");
 
   const {
     data,
@@ -41,11 +40,9 @@ const InvestmentPlanDetails = () => {
   const handleContinue = () => {
     if (!plan) return;
 
-    navigate("/dashboard/investments/amount", {
-      state: {
-        selectedPlan: plan._id,
-      },
-    });
+    navigate(
+      `/dashboard/investments/amount?plan=${encodeURIComponent(plan._id)}`
+    );
   };
 
   if (isLoading) {

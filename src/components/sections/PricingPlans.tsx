@@ -225,7 +225,7 @@ export default function PricingPlans({
                 </div>
 
                 <a
-                  href={`/register?plan=${encodeURIComponent(plan._id)}`}
+                  href={`/signup?plan=${encodeURIComponent(plan._id)}`}
                   className={`mt-8 flex w-full items-center justify-center rounded-md px-5 py-3.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
                     plan.featured
                       ? "bg-[#D91222] text-white hover:bg-[#b90f1d]"
